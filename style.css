@@ -1,0 +1,136 @@
+/* VOICE: a patient biology teacher's notebook, warm but exact.
+   IDEA: a stained microscope slide — leaf-green fields, one coral "stain" accent.
+   PICTURE: a large labelled plant cell on the home page; chapter pages carry the work itself.
+   COLOUR and TYPE: leaf green dominant, mint support, coral accent; Hind Siliguri headings, Noto Sans Bengali body.
+   LAYOUT: sticky header, full-width bands, content up to 1100px, stacks below 700px. */
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14261c,#e6efe8);--muted:light-dark(#4d6356,#a3b8aa);
+  --leaf:light-dark(#1d6b43,#4fb07c);--deep:light-dark(#134a2e,#0f2a1b);--mint:light-dark(#e8f4ec,#16261c);
+  --line:light-dark(#d5e3da,#2a4031);--accent:light-dark(#d94f33,#ff7a5c);--card:light-dark(#ffffff,#131f18);
+  --ok:light-dark(#1b7a45,#5fd08f);--bad:light-dark(#c0392b,#ff7d6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+a{color:var(--leaf)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 20px 'Hind Siliguri',sans-serif}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 420px;scrollbar-width:none}
+.nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;min-height:40px;display:flex;align-items:center}
+.nav a:hover{background:var(--mint)}
+.nav a[aria-current=page]{background:var(--leaf);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--deep);color:#eef7f1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;color:#cfe7d8;max-width:34em}
+.hero h1{color:#fff}
+.cellfig{width:100%;height:auto;display:block}
+.search{display:flex;gap:8px;margin:18px 0}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:0;background:#fff;color:#14261c;min-height:48px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;font:600 16px 'Hind Siliguri',sans-serif;cursor:pointer;text-decoration:none;background:var(--leaf);color:var(--bg)}
+.hero .btn{background:#fff;color:#134a2e}
+.hero .btn.alt{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.results{background:#fff;color:#14261c;border-radius:12px;padding:6px 14px;margin-top:-6px}
+.results a{display:block;padding:8px 0;border-bottom:1px solid #e1ece5;color:#134a2e;text-decoration:none}
+.results a:last-child{border:0}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink)}
+a.card:hover{border-color:var(--leaf)}
+.card h3{margin-bottom:4px;color:var(--leaf)}
+.card p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--mint);color:var(--ink)}
+.tag.off{opacity:.55}
+.note{font-size:14px;color:var(--muted)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:22px;color:var(--muted)}
+
+/* chapter page */
+.crumb{font-size:14px;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--muted)}
+.chhead{background:var(--mint)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin-top:14px}
+.toc a{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.sec{padding-top:34px}
+.sec>h2{display:flex;align-items:center;gap:10px}
+.sec>h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:var(--bg);font-size:17px;flex:none}
+.notes h3{margin-top:22px;color:var(--leaf)}
+.notes table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15.5px}
+.notes th,.notes td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.notes th{background:var(--mint);font-family:'Hind Siliguri',sans-serif}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000}
+.vidph{display:grid;place-items:center;text-align:center;min-height:150px;width:100%;border-radius:16px;background:var(--deep);color:#e6f2ea;padding:20px}
+.vidph a{color:#fff}
+.hard{border-inline-start:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.hard b{display:block;font-family:'Hind Siliguri',sans-serif;font-size:17px}
+.list li{margin:6px 0}
+
+/* CQ */
+.cq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.stem{background:var(--mint);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.part{padding:10px 0;border-top:1px solid var(--line)}
+.part:first-of-type{border-top:0}
+.part .q{display:flex;justify-content:space-between;gap:12px}
+.part .m{flex:none;font-size:14px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--leaf);font-weight:600;min-height:36px;display:flex;align-items:center}
+details .ans{background:var(--mint);border-radius:10px;padding:10px 14px;margin-top:4px}
+.src{font-size:13px;color:var(--muted)}
+
+/* quiz */
+.qbar{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0}
+.qbar .score{font:700 18px 'Hind Siliguri',sans-serif}
+.qbar label{display:flex;align-items:center;gap:6px;font-size:15px}
+.qbar input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf)}
+.timer{font:700 18px 'Hind Siliguri',sans-serif;color:var(--accent);white-space:nowrap}
+.mq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.mq .qt{white-space:pre-line;font-weight:500;margin:4px 0 10px}
+.mq .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt .k{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mint);font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--leaf)}
+.opt.sel{border-color:var(--leaf);background:var(--mint)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--mint);font-size:15px}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.summary{background:var(--deep);color:#eef7f1;border-radius:16px;padding:20px;margin:16px 0}
+.summary .big{font:700 clamp(34px,6vw,48px) 'Hind Siliguri',sans-serif;line-height:1.1}
+.summary .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 14px}
+.summary .btn{background:#fff;color:#134a2e}
+
+/* vocab */
+.vsearch{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;margin-bottom:12px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.letters button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px inherit;cursor:pointer}
+.letters button.on{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
+.word{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.word .en{font:700 19px 'Hind Siliguri',sans-serif;color:var(--leaf)}
+.word .bn{font:600 18px 'Hind Siliguri',sans-serif}
+.word .root{font-size:14px;color:var(--accent);margin:2px 0 4px}
+
+/* footer */
+.foot{background:var(--deep);color:#d8ebdf;padding:28px max(5vw,16px) 18px;margin-top:48px}
+.foot-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.foot p{margin:4px 0}
+.foot a{color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.foot .fine{max-width:1100px;margin:16px auto 0;font-size:13px;color:#a9cbb6}
+@media(max-width:600px){body{font-size:16px}.qbar{top:96px}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--muted)}}
+@media print{.top,.foot,.toc,.btn,.qbar{display:none!important}body{font-size:13px}}

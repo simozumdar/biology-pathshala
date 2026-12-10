@@ -190,17 +190,26 @@ function vocab() {
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / শব্দভান্ডার</div>
     <h1>শব্দভান্ডার</h1><p>প্রতিটি শব্দের বাংলা পরিভাষা, শব্দের মূল আর সহজ ব্যাখ্যা। ইংরেজি বা বাংলা যেকোনোভাবে খুঁজুন।</p></div></section>
     <section class="band"><div class="wrap"><input class="vsearch" id="vs" type="search" placeholder="যেমন: Ribosome বা কোষ" aria-label="শব্দ খুঁজুন">
+    <div class="letters" id="cf"><button type="button" class="on" data-c="">সব শ্রেণি</button><button type="button" data-c="SSC">SSC</button><button type="button" data-c="HSC">HSC</button></div>
     <div class="letters" id="lt"><button type="button" class="on" data-l="">সব</button>${letters.map(l => `<button type="button" data-l="${l}">${l}</button>`).join('')}</div>
-    <div class="grid" id="wl"></div></div></section>`;
-  const vs = document.getElementById('vs'), wl = document.getElementById('wl'), lt = document.getElementById('lt');
-  let L = '';
+    <p id="wc" class="muted"></p><div class="grid" id="wl"></div>
+    <p style="text-align:center"><button type="button" class="btn" id="wm" hidden>আরো দেখুন</button></p></div></section>`;
+  const vs = document.getElementById('vs'), wl = document.getElementById('wl'), lt = document.getElementById('lt'), cf = document.getElementById('cf'), wc = document.getElementById('wc'), wm = document.getElementById('wm');
+  const PAGE = 60;
+  let L = '', C = '', list = [], shown = 0;
+  const more = () => { wl.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map(wordCard).join('')); shown = Math.min(shown + PAGE, list.length); wm.hidden = shown >= list.length; };
   const draw = () => {
     const t = vs.value.trim().toLowerCase();
-    const list = S.vocab.filter(v => (!L || v.en[0].toUpperCase() === L) && (!t || (v.en + ' ' + v.bn).toLowerCase().includes(t))).sort((a, b) => a.en.localeCompare(b.en));
-    wl.innerHTML = list.length ? list.map(wordCard).join('') : '<p>কোনো শব্দ পাওয়া যায়নি।</p>';
+    list = S.vocab.filter(v => (!L || v.en[0].toUpperCase() === L) && (!C || v.cls === C) && (!t || (v.en + ' ' + v.bn + ' ' + v.exp).toLowerCase().includes(t))).sort((a, b) => a.en.localeCompare(b.en));
+    shown = 0; wl.innerHTML = '';
+    wc.textContent = list.length ? `${bn(list.length)}টি শব্দ` : '';
+    if (!list.length) { wl.innerHTML = '<p>কোনো শব্দ পাওয়া যায়নি।</p>'; wm.hidden = true; return; }
+    more();
   };
   vs.addEventListener('input', draw);
+  wm.addEventListener('click', more);
   lt.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; L = b.dataset.l; lt.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  cf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; C = b.dataset.c; cf.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   if (pendingWord) { vs.value = pendingWord; pendingWord = ''; }
   draw();
 }

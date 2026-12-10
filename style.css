@@ -134,3 +134,4 @@ details .ans{background:var(--mint);border-radius:10px;padding:10px 14px;margin-
 @media(max-width:600px){body{font-size:16px}.qbar{top:96px}
   table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--muted)}}
 @media print{.top,.foot,.toc,.btn,.qbar{display:none!important}body{font-size:13px}}
+.muted{color:var(--muted,#6b7c72);margin:8px 0}

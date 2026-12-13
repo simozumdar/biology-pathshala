@@ -250,6 +250,14 @@ function about() {
     </div></section>`;
 }
 
+function paid() {
+  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / পেইড কোর্স</div>
+    <h1>পেইড কোর্স</h1><p>আপনার শ্রেণি বেছে নিন।</p></div></section>
+    <section class="band"><div class="wrap"><div class="grid">
+      ${S.paid.map(c => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.sub)}</p><p style="margin:10px 0 14px">${esc(c.details)}</p><a class="btn" href="${S.site.facebook}">ভর্তির জন্য যোগাযোগ করুন</a></div>`).join('')}
+    </div></div></section>`;
+}
+
 function notFound() { app.innerHTML = `<section class="band"><div class="wrap"><h1>পেজটি পাওয়া যায়নি</h1><p><a href="#home">হোমে ফিরে যান</a></p></div></section>`; }
 
 function route() {
@@ -261,6 +269,7 @@ function route() {
   else if (h === 'admission') admission();
   else if (h === 'vocab') vocab();
   else if (h === 'about') about();
+  else if (h === 'paid') paid();
   else notFound();
   const navKey = h.startsWith('ch-') ? (S.chapters[h.slice(3)]?.cls || '') : h;
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + navKey));

@@ -94,6 +94,15 @@ function clock(s) { s = Math.max(0, s); return bn(String(Math.floor(s / 60)).pad
 const emptyBox = (what, how) => `<div class="empty"><b>${what}</b><br>${how}</div>`;
 
 /* ---------- pages ---------- */
+const teacherCard = () => `<div class="teacher">
+  <img src="teacher.jpg" width="900" height="900" loading="lazy" alt="ল্যাবরেটরিতে মাইক্রোস্কোপের পাশে শরীফুল ইসলাম মজুমদার">
+  <div class="tinfo"><p class="tlabel">শিক্ষক পরিচিতি</p>
+    <h2>শরীফুল ইসলাম মজুমদার</h2>
+    <p class="tdeg">সম্মান: প্রথম শ্রেণিতে প্রথম <span>•</span> মাস্টার্স: প্রথম শ্রেণি</p>
+    <ul><li><b>প্রাক্তন প্রভাষক</b>কুমিল্লা ক্যাডেট কলেজ</li>
+    <li><b>পিএইচডি গবেষক, বায়োটেকনোলজি</b>ইউনিভার্সিটি পুত্রা মালয়েশিয়া (ইউপিএম)</li></ul>
+  </div></div>`;
+
 function home() {
   const latest = Object.entries(S.chapters).filter(([, c]) => c.notes.length).slice(-4);
   app.innerHTML = `<section class="band hero"><div class="wrap"><div>
@@ -103,6 +112,7 @@ function home() {
       <div id="res"></div>
       <div class="btns"><a class="btn" href="#ssc">SSC</a><a class="btn" href="#hsc1">HSC</a><a class="btn alt" href="#admission">ভর্তি প্রস্তুতি</a></div>
     </div><div>${CELL}</div></div></section>
+    <section class="band" style="padding-bottom:0"><div class="wrap">${teacherCard()}</div></section>
     <section class="band"><div class="wrap"><h2>কোন শ্রেণি পড়বেন?</h2><div class="grid">
       ${S.classes.map(c => `<a class="card" href="#${c.id}"><h3>${esc(c.name)}</h3><p>${esc(c.sub)} · অধ্যায় ${bn(chList(c).length)}টি</p></a>`).join('')}
       <a class="card" href="#admission"><h3>ভর্তি প্রস্তুতি ও বিগত প্রশ্ন</h3><p>মেডিকেল ও বিশ্ববিদ্যালয়</p></a>
@@ -242,9 +252,9 @@ function admission() {
 
 function about() {
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / পরিচিতি</div><h1>পরিচিতি</h1></div></section>
-    <section class="band"><div class="wrap" style="max-width:760px">
-    <h2>শরিফুল ইসলাম মজুমদার</h2>
-    <p>প্রভাষক, প্রাণিবিদ্যা, জুরানপুর আদর্শ ডিগ্রি কলেজ, বাংলাদেশ। পিএইচডি গবেষক (Environmental Biotechnology), Universiti Putra Malaysia। চেয়ারম্যান, Science and Environment Development Society (SEDS), বাংলাদেশ।</p>
+    <section class="band"><div class="wrap">
+    ${teacherCard()}
+    <p style="margin-top:28px">চেয়ারম্যান, Science and Environment Development Society (SEDS), বাংলাদেশ।</p>
     <p>বায়োলজি পাঠশালা SSC, HSC ও ভর্তি পরীক্ষার্থীদের জন্য বাংলায় জীববিজ্ঞান শেখার একটি বিনামূল্যের উদ্যোগ।</p>
     <div class="btns"><a class="btn" href="${S.site.youtube}">ইউটিউব চ্যানেল</a><a class="btn ghost" href="${S.site.facebook}">ফেসবুক পেজ</a><a class="btn ghost" href="${S.site.portfolio}">পোর্টফোলিও</a></div>
     </div></section>`;

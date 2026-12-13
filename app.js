@@ -250,12 +250,49 @@ function about() {
     </div></section>`;
 }
 
-function paid() {
-  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / পেইড কোর্স</div>
-    <h1>পেইড কোর্স</h1><p>আপনার শ্রেণি বেছে নিন।</p></div></section>
-    <section class="band"><div class="wrap"><div class="grid">
-      ${S.paid.map(c => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.sub)}</p><p style="margin:10px 0 14px">${esc(c.details)}</p><a class="btn" href="${S.site.facebook}">ভর্তির জন্য যোগাযোগ করুন</a></div>`).join('')}
-    </div></div></section>`;
+function courseInfo(c) {
+  const P = S.reg.plan, two = c.papers.length > 0;
+  return `<div class="plan">
+    <div class="feebox"><div>মোট কোর্স ফি</div><div class="fee">${c.total} টাকা</div>
+      <div class="dur">কোর্সের মেয়াদ: <strong>${two ? 'মোট ৮ মাস' : P.duration}</strong></div>
+      ${two ? c.papers.map(p => `<div>${p}: ${P.duration}, ১,৫০০ টাকা</div>`).join('') : ''}<b>অগ্রিম কোনো টাকা দিতে হবে না</b></div>
+    <h2>ক্লাস ও পরীক্ষা${two ? ' (প্রতি পত্রে)' : ''}</h2>
+    <div class="facts">${P.facts.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <h2>টাকা কখন, কত দিতে হবে${two ? ' (প্রতি পত্রে)' : ''}</h2>
+    <p>ভর্তির সময় <b>কোনো টাকা লাগবে না</b>। ক্লাস শুরু করার পরে ${two ? 'প্রতিটি পত্রের টাকা ' : ''}৪টি কিস্তিতে টাকা দেবে${two ? ' (২য় পত্রেও একই নিয়ম)' : ''}:</p>
+    <ol class="pay">${P.payments.map(([n, w, a]) => `<li><div><b>${n}</b><span>${w}</span></div><strong>${a} টাকা</strong></li>`).join('')}</ol>
+    <p class="paysum">৬০০ + ৩০০ + ৩০০ + ৩০০ = <b>মোট ১,৫০০ টাকা</b></p>
+    </div>`;
+}
+
+function register(id) {
+  const R = S.reg, course = R.courses.find(c => c.id === id);
+  if (id && !course) return notFound();
+  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / <a href="#reg">কোর্স রেজিস্ট্রেশন</a></div>
+    <h1>পেইড কোর্স রেজিস্ট্রেশন</h1><p>${course ? esc(course.name + ' · ' + course.sub) : 'আপনার শ্রেণি বেছে নিন।'}</p></div></section>
+    <section class="band"><div class="wrap">${course ? `${courseInfo(course)}<h2>রেজিস্ট্রেশন ফর্ম</h2><form class="regform">
+      <label>নাম<input name="name" required autocomplete="name"></label>
+      <label>শিক্ষা প্রতিষ্ঠানের নাম<input name="school" required></label>
+      <label>হোয়াটসঅ্যাপ নাম্বার<input name="phone" type="tel" required autocomplete="tel"></label>
+      <p class="note">আপনার তথ্য শুধু কোর্সের যোগাযোগের জন্য ব্যবহার করা হবে।</p>
+      <button class="btn" type="submit">রেজিস্ট্রেশন করুন</button>
+      <div id="regmsg" role="status"></div></form>`
+      : `<div class="grid">${R.courses.map(c => `<a class="card" href="#reg-${c.id}"><h3>${esc(c.name)}</h3><p>${esc(c.sub)}</p><p><b>কোর্স ফি ${c.total} টাকা</b> · অগ্রিম নেই</p><p>বিস্তারিত দেখুন ও রেজিস্ট্রেশন করুন →</p></a>`).join('')}</div>`}
+    </div></section>`;
+  if (course) app.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = document.getElementById('regmsg'), d = new FormData(e.target);
+    const v = { cls: course.name, name: d.get('name').trim(), school: d.get('school').trim(), phone: d.get('phone').trim() };
+    if (!R.whatsapp) { msg.innerHTML = '<p class="fb">রেজিস্ট্রেশন এখনো চালু হয়নি।</p>'; return; }
+    const body = new URLSearchParams();
+    Object.entries(R.fields).forEach(([k, entry]) => body.set(entry, v[k]));
+    if (R.formAction) fetch(R.formAction, { method: 'POST', mode: 'no-cors', body, keepalive: true })
+      .catch(() => { msg.insertAdjacentHTML('beforeend', '<p class="fb">ফর্মে তথ্য পাঠানো যায়নি। হোয়াটসঅ্যাপ মেসেজটি অবশ্যই পাঠান।</p>'); });
+    const text = `কোর্স রেজিস্ট্রেশন\nশ্রেণি: ${v.cls}\nনাম: ${v.name}\nপ্রতিষ্ঠান: ${v.school}\nহোয়াটসঅ্যাপ: ${v.phone}`;
+    const url = `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(text)}`;
+    msg.innerHTML = `<p class="fb">শেষ ধাপ: হোয়াটসঅ্যাপে <b>Send</b> চাপুন। হোয়াটসঅ্যাপ না খুললে <a href="${url}" target="_blank" rel="noopener">এখানে চাপুন</a>।</p>`;
+    window.open(url, '_blank', 'noopener');
+  });
 }
 
 function notFound() { app.innerHTML = `<section class="band"><div class="wrap"><h1>পেজটি পাওয়া যায়নি</h1><p><a href="#home">হোমে ফিরে যান</a></p></div></section>`; }
@@ -269,11 +306,12 @@ function route() {
   else if (h === 'admission') admission();
   else if (h === 'vocab') vocab();
   else if (h === 'about') about();
-  else if (h === 'paid') paid();
+  else if (h === 'reg' || h.startsWith('reg-')) register(h.slice(4));
   else notFound();
   const navKey = h.startsWith('ch-') ? (S.chapters[h.slice(3)]?.cls || '') : h;
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + navKey));
   document.querySelectorAll('#nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
+  document.querySelector('.regbtn').toggleAttribute('aria-current', h.startsWith('reg'));
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

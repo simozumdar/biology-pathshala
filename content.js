@@ -17,11 +17,11 @@ BP.site = {
    formAction: Google Form-এর ঠিকানা, শেষে /formResponse (যেমন 'https://docs.google.com/forms/d/e/XXXX/formResponse')
    fields: প্রতিটি প্রশ্নের entry নম্বর (Google Form-এর "Get pre-filled link" থেকে পাওয়া, যেমন 'entry.123456789')
    cls = শ্রেণি, name = নাম, school = শিক্ষা প্রতিষ্ঠান, phone = মোবাইল/হোয়াটসঅ্যাপ নাম্বার
-   Google Form-এ শ্রেণির অপশন দুটি হুবহু এভাবে লিখতে হবে: নবম-দশম শ্রেণি, একাদশ-দ্বাদশ শ্রেণি */
+   শ্রেণির ঘরে ওয়েবসাইট নিজেই 'নবম-দশম শ্রেণি' বা 'একাদশ-দ্বাদশ শ্রেণি' লিখে পাঠায়। উত্তর জমা হয় Google Sheet 'বায়োলজি পাঠশালা রেজিস্ট্রেশন'-এ */
 BP.reg = {
   whatsapp: '8801811134234',
-  formAction: '',
-  fields: { cls: '', name: '', school: '', phone: '' },
+  formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSdntNLSLHg3rYig1zzS9fIrS_Ds0UC6FgzuB5gFqYsctu6BgQ/formResponse',
+  fields: { cls: 'entry.1721743832', name: 'entry.1788987805', school: 'entry.2119684166', phone: 'entry.1066765311' },
   /* ফি ও ক্লাসের তথ্য। দুই শ্রেণির নিয়ম একই; HSC-তে প্রতি পত্রের জন্য আলাদাভাবে প্রযোজ্য। */
   plan: {
     duration: '৪ মাস',

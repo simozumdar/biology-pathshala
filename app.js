@@ -301,10 +301,12 @@ function register(id) {
       const body = new URLSearchParams();
       Object.entries(R.fields).forEach(([k, entry]) => { if (entry) body.set(entry, v[k]); });
       btn.disabled = true; btn.textContent = 'পাঠানো হচ্ছে…';
+      /* একই সাথে হোয়াটসঅ্যাপ খোলে (ক্লিকের সাথে সাথেই খুলতে হয়, নইলে ব্রাউজার আটকে দেয়) */
+      if (wa) window.open(wa, '_blank', 'noopener');
       fetch(R.formAction, { method: 'POST', mode: 'no-cors', body, keepalive: true })
         .then(() => {
           f.reset(); btn.textContent = 'রেজিস্ট্রেশন সম্পন্ন';
-          msg.innerHTML = `<p class="fb ok">ধন্যবাদ, ${esc(v.name)}! আপনার রেজিস্ট্রেশন জমা হয়েছে। শিগগিরই ${esc(v.phone)} নাম্বারে যোগাযোগ করা হবে।${wa ? ` চাইলে <a href="${wa}" target="_blank" rel="noopener">হোয়াটসঅ্যাপেও জানাতে পারেন</a>।` : ''}</p>`;
+          msg.innerHTML = `<p class="fb ok">ধন্যবাদ, ${esc(v.name)}! আপনার রেজিস্ট্রেশন জমা হয়েছে।${wa ? ` শেষ ধাপ: খুলে যাওয়া হোয়াটসঅ্যাপে <b>Send</b> চাপুন। হোয়াটসঅ্যাপ না খুললে <a href="${wa}" target="_blank" rel="noopener">এখানে চাপুন</a>।` : ` শিগগিরই ${esc(v.phone)} নাম্বারে যোগাযোগ করা হবে।`}</p>`;
         })
         .catch(() => {
           btn.disabled = false; btn.textContent = 'রেজিস্ট্রেশন করুন';

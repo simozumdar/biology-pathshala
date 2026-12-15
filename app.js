@@ -405,6 +405,7 @@ function route() {
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + navKey));
   document.querySelectorAll('#nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
   document.querySelector('.regbtn').toggleAttribute('aria-current', h.startsWith('reg'));
+  document.querySelector('.bookbtn').toggleAttribute('aria-current', h === 'book');
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

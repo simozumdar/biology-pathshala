@@ -14,7 +14,10 @@ BP.site = {
 
 /* কোর্স রেজিস্ট্রেশন।
    whatsapp: দেশের কোডসহ নাম্বার, শুধু অঙ্ক (যেমন '8801XXXXXXXXX')
-   formAction ও fields: Google Form থেকে নেওয়া */
+   formAction: Google Form-এর ঠিকানা, শেষে /formResponse (যেমন 'https://docs.google.com/forms/d/e/XXXX/formResponse')
+   fields: প্রতিটি প্রশ্নের entry নম্বর (Google Form-এর "Get pre-filled link" থেকে পাওয়া, যেমন 'entry.123456789')
+   cls = শ্রেণি, name = নাম, school = শিক্ষা প্রতিষ্ঠান, phone = মোবাইল/হোয়াটসঅ্যাপ নাম্বার
+   Google Form-এ শ্রেণির অপশন দুটি হুবহু এভাবে লিখতে হবে: নবম-দশম শ্রেণি, একাদশ-দ্বাদশ শ্রেণি */
 BP.reg = {
   whatsapp: '8801811134234',
   formAction: '',

@@ -98,9 +98,10 @@ const teacherCard = () => `<div class="teacher">
   <img src="teacher.jpg" width="900" height="900" loading="lazy" alt="ল্যাবরেটরিতে মাইক্রোস্কোপের পাশে শরীফুল ইসলাম মজুমদার">
   <div class="tinfo"><p class="tlabel">শিক্ষক পরিচিতি</p>
     <h2>শরীফুল ইসলাম মজুমদার</h2>
-    <p class="tdeg">সম্মান: প্রথম শ্রেণিতে প্রথম <span>•</span> মাস্টার্স: প্রথম শ্রেণি</p>
-    <ul><li><b>প্রাক্তন প্রভাষক</b>কুমিল্লা ক্যাডেট কলেজ</li>
-    <li><b>পিএইচডি গবেষক, বায়োটেকনোলজি</b>ইউনিভার্সিটি পুত্রা মালয়েশিয়া (ইউপিএম)</li></ul>
+    <ul class="tdeg"><li>সম্মান (প্রাণিবিদ্যা): প্রথম শ্রেণিতে প্রথম<span>•</span>মাস্টার্স - প্রথম শ্রেণি</li>
+    <li>পিএইচডি গবেষক, বায়োটেকনোলজি, ইউনিভার্সিটি পুত্রা মালয়েশিয়া</li></ul>
+    <ul><li><b>প্রভাষক</b>জুরানপুর আদর্শ ডিগ্রি কলেজ, দাউদকান্দি, কুমিল্লা। (শিক্ষা ছুটি)</li>
+    <li><b>প্রাক্তন প্রভাষক</b>কুমিল্লা ক্যাডেট কলেজ, কুমিল্লা।</li></ul>
   </div></div>`;
 
 function home() {
@@ -269,7 +270,7 @@ function courseInfo(c) {
     <h2>ক্লাস ও পরীক্ষা${two ? ' (প্রতি পত্রে)' : ''}</h2>
     <div class="facts">${P.facts.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
     <h2>টাকা কখন, কত দিতে হবে${two ? ' (প্রতি পত্রে)' : ''}</h2>
-    <p>ভর্তির সময় <b>কোনো টাকা লাগবে না</b>। ক্লাস শুরু করার পরে ${two ? 'প্রতিটি পত্রের টাকা ' : ''}৪টি কিস্তিতে টাকা দেবে${two ? ' (২য় পত্রেও একই নিয়ম)' : ''}:</p>
+    <p>ভর্তির সময় <b>কোনো টাকা লাগবে না</b>। ক্লাস শুরু করার পরে ${two ? 'প্রতিটি পত্রের ' : ''}টাকা ৪টি কিস্তিতে দেবে${two ? ' (২য় পত্রেও একই নিয়ম)' : ''}:</p>
     <ol class="pay">${P.payments.map(([n, w, a]) => `<li><div><b>${n}</b><span>${w}</span></div><strong>${a} টাকা</strong></li>`).join('')}</ol>
     <p class="paysum">৬০০ + ৩০০ + ৩০০ + ৩০০ = <b>মোট ১,৫০০ টাকা</b></p>
     </div>`;
@@ -283,7 +284,7 @@ function register(id) {
     <section class="band"><div class="wrap">${course ? `${courseInfo(course)}<h2>রেজিস্ট্রেশন ফর্ম</h2><form class="regform">
       <label>নাম<input name="name" required autocomplete="name"></label>
       <label>শিক্ষা প্রতিষ্ঠানের নাম<input name="school" required></label>
-      <label>হোয়াটসঅ্যাপ নাম্বার<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>মোবাইল বা হোয়াটসঅ্যাপ নাম্বার<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern="[0-9+\\- ]{10,16}" title="যেমন: 01XXXXXXXXX"></label>
       <p class="note">আপনার তথ্য শুধু কোর্সের যোগাযোগের জন্য ব্যবহার করা হবে।</p>
       <button class="btn" type="submit">রেজিস্ট্রেশন করুন</button>
       <div id="regmsg" role="status"></div></form>`
@@ -291,17 +292,29 @@ function register(id) {
     </div></section>`;
   if (course) app.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
-    const msg = document.getElementById('regmsg'), d = new FormData(e.target);
+    const f = e.target, btn = f.querySelector('button'), msg = document.getElementById('regmsg'), d = new FormData(f);
     const v = { cls: course.name, name: d.get('name').trim(), school: d.get('school').trim(), phone: d.get('phone').trim() };
-    if (!R.whatsapp) { msg.innerHTML = '<p class="fb">রেজিস্ট্রেশন এখনো চালু হয়নি।</p>'; return; }
-    const body = new URLSearchParams();
-    Object.entries(R.fields).forEach(([k, entry]) => body.set(entry, v[k]));
-    if (R.formAction) fetch(R.formAction, { method: 'POST', mode: 'no-cors', body, keepalive: true })
-      .catch(() => { msg.insertAdjacentHTML('beforeend', '<p class="fb">ফর্মে তথ্য পাঠানো যায়নি। হোয়াটসঅ্যাপ মেসেজটি অবশ্যই পাঠান।</p>'); });
-    const text = `কোর্স রেজিস্ট্রেশন\nশ্রেণি: ${v.cls}\nনাম: ${v.name}\nপ্রতিষ্ঠান: ${v.school}\nহোয়াটসঅ্যাপ: ${v.phone}`;
-    const url = `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(text)}`;
-    msg.innerHTML = `<p class="fb">শেষ ধাপ: হোয়াটসঅ্যাপে <b>Send</b> চাপুন। হোয়াটসঅ্যাপ না খুললে <a href="${url}" target="_blank" rel="noopener">এখানে চাপুন</a>।</p>`;
-    window.open(url, '_blank', 'noopener');
+    const text = `কোর্স রেজিস্ট্রেশন\nশ্রেণি: ${v.cls}\nনাম: ${v.name}\nপ্রতিষ্ঠান: ${v.school}\nমোবাইল: ${v.phone}`;
+    const wa = R.whatsapp ? `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(text)}` : '';
+    if (R.formAction) {
+      /* Google Form-এ পাঠানো; উত্তর Google Sheet-এ জমা হয় */
+      const body = new URLSearchParams();
+      Object.entries(R.fields).forEach(([k, entry]) => { if (entry) body.set(entry, v[k]); });
+      btn.disabled = true; btn.textContent = 'পাঠানো হচ্ছে…';
+      fetch(R.formAction, { method: 'POST', mode: 'no-cors', body, keepalive: true })
+        .then(() => {
+          f.reset(); btn.textContent = 'রেজিস্ট্রেশন সম্পন্ন';
+          msg.innerHTML = `<p class="fb ok">ধন্যবাদ, ${esc(v.name)}! আপনার রেজিস্ট্রেশন জমা হয়েছে। শিগগিরই ${esc(v.phone)} নাম্বারে যোগাযোগ করা হবে।${wa ? ` চাইলে <a href="${wa}" target="_blank" rel="noopener">হোয়াটসঅ্যাপেও জানাতে পারেন</a>।` : ''}</p>`;
+        })
+        .catch(() => {
+          btn.disabled = false; btn.textContent = 'রেজিস্ট্রেশন করুন';
+          msg.innerHTML = `<p class="fb">ইন্টারনেট সংযোগে সমস্যা হয়েছে, তথ্য পাঠানো যায়নি। আবার চেষ্টা করুন${wa ? `, অথবা <a href="${wa}" target="_blank" rel="noopener">হোয়াটসঅ্যাপে পাঠান</a>` : ''}।</p>`;
+        });
+      return;
+    }
+    if (!wa) { msg.innerHTML = '<p class="fb">রেজিস্ট্রেশন এখনো চালু হয়নি।</p>'; return; }
+    msg.innerHTML = `<p class="fb">শেষ ধাপ: হোয়াটসঅ্যাপে <b>Send</b> চাপুন। হোয়াটসঅ্যাপ না খুললে <a href="${wa}" target="_blank" rel="noopener">এখানে চাপুন</a>।</p>`;
+    window.open(wa, '_blank', 'noopener');
   });
 }
 

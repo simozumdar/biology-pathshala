@@ -161,11 +161,13 @@ details .ans{background:var(--mint);border-radius:10px;padding:10px 14px;margin-
 /* শিক্ষক পরিচিতি */
 .teacher{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:center;padding:clamp(18px,3vw,36px);border-radius:24px;background:linear-gradient(135deg,#0f3a26,#1a5c3b);color:#eef7f1;border:1px solid #c9a550;box-shadow:0 18px 40px rgb(10 40 26 / .22)}
 .teacher img{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #d8b660}
-.teacher h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:0 0 6px}
+.teacher h2{color:#fff;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 2px}
 .tlabel{margin:0 0 8px;color:#e6c875;font-weight:600}
-.tdeg{margin:0;font-size:15px;color:#f0dca0;padding-bottom:16px;border-bottom:1px solid rgb(216 182 96 / .45)}
-.tdeg span{margin:0 6px}
+.teacher .tdeg{margin:0;gap:2px;padding:0 0 16px;list-style:none;font-size:15px;line-height:1.7;color:#f0dca0;border-bottom:1px solid rgb(216 182 96 / .45)}
+.teacher .tdeg li{border:0;padding:0;color:#f0dca0}
+.teacher .tdeg span{margin:0 8px;color:#d8b660}
 .teacher ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
 .teacher li{border-inline-start:3px solid #d8b660;padding-inline-start:14px;color:#cfe7d8}
 .teacher li b{display:block;color:#fff;font-size:18px}
 @media(max-width:700px){.teacher{grid-template-columns:1fr}}
+.fb.ok{background:#d9f2e3;border:1px solid #9fd3b3}

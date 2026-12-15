@@ -90,3 +90,21 @@ BP.admission = {
   medical: [],
   university: []
 };
+
+/* বই বিক্রি (#book পাতা)।
+   bkash: যে নাম্বারে টাকা পাঠাতে হবে; whatsapp: যে নাম্বারে অর্ডারের মেসেজ যাবে।
+   অর্ডার জমা হয় Google Sheet 'বায়োলজি পাঠশালা বই অর্ডার'-এ।
+   দাম বদলাতে নিচের items-এর price বদলান (ইংরেজি অঙ্কে)। */
+BP.shop = {
+  bkash: '01811134234',
+  bkashType: 'Personal',
+  whatsapp: '8801811134234',
+  formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSdd4XGO-sCjnc6-M0WnJ2w_npfyx-t1YsbQj8tGhb88t7Szkw/formResponse',
+  fields: { name: 'entry.177908771', phone: 'entry.685368563', order: 'entry.1719520254', total: 'entry.93977373', from: 'entry.1037117011', trx: 'entry.1531607386', address: 'entry.1959149890' },
+  books: [
+    { id: 'p1', part: 'পার্ট ১', grade: 'নবম-দশম শ্রেণির জন্য', cover: 'cover-part1.jpg', info: '১৪টি অধ্যায় • ৭৩২টি পরিভাষা • ৫১ পৃষ্ঠা',
+      items: [{ id: 'p1pdf', kind: 'PDF', price: 50 }, { id: 'p1hard', kind: 'হার্ড কপি', price: 200 }] },
+    { id: 'p2', part: 'পার্ট ২', grade: 'একাদশ-দ্বাদশ শ্রেণির জন্য', cover: 'cover-part2.jpg', info: '২৪টি অধ্যায় (১ম ও ২য় পত্র) • ২,৪৮৪টি পরিভাষা • ১৩০ পৃষ্ঠা',
+      items: [{ id: 'p2pdf', kind: 'PDF', price: 99 }, { id: 'p2hard', kind: 'হার্ড কপি', price: 400 }] }
+  ]
+};

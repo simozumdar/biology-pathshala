@@ -171,3 +171,20 @@ details .ans{background:var(--mint);border-radius:10px;padding:10px 14px;margin-
 .teacher li b{display:block;color:#fff;font-size:18px}
 @media(max-width:700px){.teacher{grid-template-columns:1fr}}
 .fb.ok{background:#d9f2e3;border:1px solid #9fd3b3}
+
+.pdfbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--mint);border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.pdfbox b{display:block;font:700 17px 'Hind Siliguri',sans-serif;color:var(--ink)}.pdfbox span{font-size:14px;color:var(--muted)}
+.pdfbtns{display:flex;flex-wrap:wrap;gap:8px}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:8px}
+.book{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.book img{width:120px;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);flex:none}
+.book h2{margin:2px 0 4px;font-size:22px}.book h2 small{display:block;font-size:15px;font-weight:500;color:var(--muted)}
+.prices{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.prices li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:var(--mint)}
+.steps{padding-left:22px;display:grid;gap:8px;max-width:720px}.bk{font-size:18px;letter-spacing:.5px}
+.copy{font:inherit;font-size:14px;margin-left:6px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.pick{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:2px}.pick legend{font-weight:600;padding:0 6px}
+.chk{display:flex!important;align-items:center;gap:10px!important;font-weight:500!important;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0;flex:none}.chk span{flex:1}
+.total{font-size:18px;margin:0}.total b{color:var(--leaf)}
+.regform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}

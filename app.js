@@ -202,7 +202,7 @@ function vocab() {
   const letters = [...new Set(S.vocab.map(v => v.en[0].toUpperCase()))].sort();
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / শব্দভান্ডার</div>
     <h1>শব্দভান্ডার</h1><p>প্রতিটি শব্দের বাংলা পরিভাষা, শব্দের মূল আর সহজ ব্যাখ্যা। ইংরেজি বা বাংলা যেকোনোভাবে খুঁজুন।</p></div></section>
-    <section class="band"><div class="wrap"><input class="vsearch" id="vs" type="search" placeholder="যেমন: Ribosome বা কোষ" aria-label="শব্দ খুঁজুন">
+    <section class="band"><div class="wrap"><div class="pdfbox"><div><b>পিডিএফ বই: জীববিজ্ঞানের শব্দমূল ও শব্দার্থ</b><span>পার্ট ১ (নবম-দশম) ৫০ টাকা • পার্ট ২ (একাদশ-দ্বাদশ) ৯৯ টাকা • হার্ড কপিও পাওয়া যায়</span></div><a class="btn" href="#book">বই কিনুন</a></div><input class="vsearch" id="vs" type="search" placeholder="যেমন: Ribosome বা কোষ" aria-label="শব্দ খুঁজুন">
     <div class="letters" id="cf"><button type="button" class="on" data-c="">সব শ্রেণি</button><button type="button" data-c="SSC">SSC</button><button type="button" data-c="HSC">HSC</button></div>
     <div class="letters" id="lt"><button type="button" class="on" data-l="">সব</button>${letters.map(l => `<button type="button" data-l="${l}">${l}</button>`).join('')}</div>
     <p id="wc" class="muted"></p><div class="grid" id="wl"></div>
@@ -322,6 +322,71 @@ function register(id) {
   });
 }
 
+function shop() {
+  const B = S.shop, items = B.books.flatMap(b => b.items.map(it => ({ ...it, book: b })));
+  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / বই কিনুন</div>
+    <h1>বই কিনুন: জীববিজ্ঞানের শব্দমূল ও শব্দার্থ</h1><p>Biological Etymology: প্রতিটি পরিভাষার বাংলা অর্থ, শব্দমূল আর সংক্ষিপ্ত ব্যাখ্যা, অধ্যায় অনুযায়ী সাজানো। শেষে A–Z সূচি।</p></div></section>
+    <section class="band"><div class="wrap">
+    <div class="books">${B.books.map(b => `<div class="book"><img src="${b.cover}" alt="${esc(b.part)} বইয়ের প্রচ্ছদ" loading="lazy" width="300" height="425">
+      <div><h2>${esc(b.part)} <small>${esc(b.grade)}</small></h2><p class="muted">${esc(b.info)}</p>
+      <ul class="prices">${b.items.map(it => `<li><span>${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></li>`).join('')}</ul></div></div>`).join('')}</div>
+    <h2>কীভাবে কিনবেন</h2>
+    <ol class="steps">
+      <li>নিচের ফর্মে কোন বই চান তা বেছে নিন। মোট টাকা নিজে থেকেই দেখাবে।</li>
+      <li>বিকাশ অ্যাপ থেকে <b>Send Money</b> করুন এই নাম্বারে: <b class="bk">${esc(B.bkash)}</b> (${esc(B.bkashType)}) <button type="button" class="copy" id="cpy">নাম্বার কপি</button></li>
+      <li>টাকা পাঠানোর পর বিকাশ যে <b>ট্রানজ্যাকশন আইডি (TrxID)</b> দেবে, সেটা ফর্মে লিখে জমা দিন।</li>
+      <li>হোয়াটসঅ্যাপ খুলে যাবে, সেখানে <b>Send</b> চাপুন। টাকা মিলিয়ে দেখে আপনার হোয়াটসঅ্যাপে PDF পাঠিয়ে দেওয়া হবে।</li>
+    </ol>
+    <h2>অর্ডার ফর্ম</h2>
+    <form class="regform" id="of">
+      <fieldset class="pick"><legend>বই বেছে নিন</legend>${items.map(it => `<label class="chk"><input type="checkbox" name="it" value="${it.id}"><span>${esc(it.book.part)} (${esc(it.book.grade.replace('র জন্য', ''))}): ${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></label>`).join('')}</fieldset>
+      <p class="total">মোট: <b id="tot">০ টাকা</b></p>
+      <label>নাম<input name="name" required autocomplete="name"></label>
+      <label>হোয়াটসঅ্যাপ নাম্বার (এই নাম্বারে বই পাঠানো হবে)<input name="phone" type="tel" inputmode="tel" required pattern="[0-9+\\- ]{10,16}" title="যেমন: 01XXXXXXXXX"></label>
+      <label>যে বিকাশ নাম্বার থেকে টাকা পাঠিয়েছেন<input name="from" type="tel" inputmode="tel" required pattern="[0-9+\\- ]{10,16}" title="যেমন: 01XXXXXXXXX"></label>
+      <label>বিকাশ ট্রানজ্যাকশন আইডি (TrxID)<input name="trx" required autocapitalize="characters" spellcheck="false" pattern="[A-Za-z0-9]{6,14}" title="বিকাশের মেসেজে থাকা TrxID, যেমন: BKA1X2Y3Z4"></label>
+      <label id="adl" hidden>হার্ড কপির ডেলিভারি ঠিকানা<textarea name="address" rows="3" placeholder="বাসা/রোড, এলাকা, উপজেলা, জেলা"></textarea></label>
+      <p class="note" id="adn" hidden>হার্ড কপির ডেলিভারি চার্জ ও সময় হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।</p>
+      <button class="btn" type="submit">অর্ডার জমা দিন</button>
+      <div id="ordmsg" role="status"></div></form>
+    </div></section>`;
+  const f = document.getElementById('of'), tot = document.getElementById('tot'), adl = document.getElementById('adl'), adn = document.getElementById('adn'), msg = document.getElementById('ordmsg');
+  const picked = () => [...f.querySelectorAll('input[name=it]:checked')].map(i => items.find(x => x.id === i.value));
+  const upd = () => {
+    const p = picked(), hard = p.some(x => x.id.endsWith('hard'));
+    tot.textContent = bn(p.reduce((a, x) => a + x.price, 0)) + ' টাকা';
+    adl.hidden = adn.hidden = !hard; f.address.required = hard;
+  };
+  f.addEventListener('change', upd);
+  document.getElementById('cpy').addEventListener('click', e => {
+    (navigator.clipboard ? navigator.clipboard.writeText(B.bkash) : Promise.reject()).then(() => { e.target.textContent = 'কপি হয়েছে'; }, () => { e.target.textContent = B.bkash; });
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const p = picked(), btn = f.querySelector('button[type=submit]');
+    if (!p.length) { msg.innerHTML = '<p class="fb">অন্তত একটি বই বেছে নিন।</p>'; return; }
+    const d = new FormData(f), total = p.reduce((a, x) => a + x.price, 0);
+    const v = { name: d.get('name').trim(), phone: d.get('phone').trim(), from: d.get('from').trim(), trx: d.get('trx').trim().toUpperCase(),
+      order: p.map(x => `${x.book.part} ${x.kind} (${x.price} টাকা)`).join(', '), total: String(total), address: (d.get('address') || '').trim() };
+    const text = `বই অর্ডার\nনাম: ${v.name}\nহোয়াটসঅ্যাপ: ${v.phone}\nঅর্ডার: ${v.order}\nমোট: ${v.total} টাকা\nবিকাশ নাম্বার (যেখান থেকে): ${v.from}\nTrxID: ${v.trx}${v.address ? `\nঠিকানা: ${v.address}` : ''}`;
+    const wa = `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`;
+    const body = new URLSearchParams();
+    Object.entries(B.fields).forEach(([k, entry]) => body.set(entry, v[k]));
+    btn.disabled = true; btn.textContent = 'পাঠানো হচ্ছে…';
+    /* ক্লিকের সাথে সাথেই হোয়াটসঅ্যাপ খুলতে হয়, নইলে ব্রাউজার আটকে দেয় */
+    window.open(wa, '_blank', 'noopener');
+    fetch(B.formAction, { method: 'POST', mode: 'no-cors', body, keepalive: true })
+      .then(() => {
+        f.reset(); upd(); btn.textContent = 'অর্ডার জমা হয়েছে';
+        msg.innerHTML = `<p class="fb ok">ধন্যবাদ, ${esc(v.name)}! আপনার অর্ডার জমা হয়েছে (TrxID: ${esc(v.trx)})। শেষ ধাপ: খুলে যাওয়া হোয়াটসঅ্যাপে <b>Send</b> চাপুন। হোয়াটসঅ্যাপ না খুললে <a href="${wa}" target="_blank" rel="noopener">এখানে চাপুন</a>। টাকা মিলিয়ে দেখে ${esc(v.phone)} নাম্বারের হোয়াটসঅ্যাপে বই পাঠানো হবে।</p>`;
+      })
+      .catch(() => {
+        btn.disabled = false; btn.textContent = 'অর্ডার জমা দিন';
+        msg.innerHTML = `<p class="fb">ইন্টারনেট সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা <a href="${wa}" target="_blank" rel="noopener">হোয়াটসঅ্যাপে অর্ডার পাঠান</a>।</p>`;
+      });
+  });
+}
+
 function notFound() { app.innerHTML = `<section class="band"><div class="wrap"><h1>পেজটি পাওয়া যায়নি</h1><p><a href="#home">হোমে ফিরে যান</a></p></div></section>`; }
 
 function route() {
@@ -333,6 +398,7 @@ function route() {
   else if (h === 'admission') admission();
   else if (h === 'vocab') vocab();
   else if (h === 'about') about();
+  else if (h === 'book') shop();
   else if (h === 'reg' || h.startsWith('reg-')) register(h.slice(4));
   else notFound();
   const navKey = h.startsWith('ch-') ? (S.chapters[h.slice(3)]?.cls || '') : h;

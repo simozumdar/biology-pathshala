@@ -106,7 +106,7 @@ BP.shop = {
       items: [{ id: 'p1pdf', kind: 'PDF', price: 50 }, { id: 'p1hard', kind: 'হার্ড কপি', price: 200 }] },
     { id: 'p2', part: 'পার্ট ২', grade: 'একাদশ-দ্বাদশ শ্রেণির জন্য', cover: 'cover-part2.jpg', info: '২৪টি অধ্যায় (১ম ও ২য় পত্র) • ২,৪৮৪টি পরিভাষা • ১৩০ পৃষ্ঠা',
       items: [{ id: 'p2pdf', kind: 'PDF', price: 99 }, { id: 'p2hard', kind: 'হার্ড কপি', price: 400 }] },
-    { id: 'full', part: 'Biological Etymology', grade: 'সম্পূর্ণ সংস্করণ, A–Z', cover: 'cover-full.jpg', info: 'নবম-দ্বাদশ শ্রেণির ৩৮টি অধ্যায়ের সব ৩,২১৬টি পরিভাষা এক বইয়ে, ইংরেজি বর্ণানুক্রমে • ১৪২ পৃষ্ঠা',
+    { id: 'full', part: 'Biological Etymology', grade: 'সম্পূর্ণ সংস্করণ, A–Z', cover: 'cover-etymology.jpg', info: 'নবম-দ্বাদশ শ্রেণির ৩৮টি অধ্যায়ের সব ৩,২১৬টি পরিভাষা এক বইয়ে, ইংরেজি বর্ণানুক্রমে • ১৪২ পৃষ্ঠা',
       items: [{ id: 'fullpdf', kind: 'PDF', price: 80 }, { id: 'fullhard', kind: 'হার্ড কপি', price: 300 }] }
   ]
 };

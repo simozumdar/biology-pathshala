@@ -184,8 +184,10 @@ function chapter(id) {
       <h3 style="margin-top:28px">বিগত বোর্ড প্রশ্ন</h3>${c.board?.length ? '<div id="bq"></div>' : emptyBox('এই অধ্যায়ের বিগত বোর্ড প্রশ্ন শীঘ্রই যোগ হবে।', 'প্রতিটি প্রশ্নে বোর্ড ও সাল উল্লেখ থাকবে।')}
       <h3 style="margin-top:28px">এই অধ্যায় থেকে ভর্তি পরীক্ষায় আসা প্রশ্ন</h3>${c.admission?.length ? '<div id="aq"></div>' : emptyBox('শীঘ্রই যোগ হবে।', 'মেডিকেল ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার প্রশ্ন, পরীক্ষার নাম ও সালসহ।')}</div>
     <div class="sec" id="s-words"><h2><span class="num">${bn(5)}</span>শব্দভান্ডার</h2>
-      ${words.length ? `<div class="grid">${words.map(wordCard).join('')}</div>` : emptyBox('এই অধ্যায়ের শব্দ শীঘ্রই যোগ হবে।', '')}<p><a href="#vocab">সব শব্দ দেখুন</a></p></div>
+      ${words.length ? `<p class="muted">এই অধ্যায়ে ${bn(words.length)}টি শব্দ</p><div class="grid" id="cw">${words.slice(0, 24).map(wordCard).join('')}</div>${words.length > 24 ? `<p style="text-align:center"><button type="button" class="btn" id="cwm">বাকি ${bn(words.length - 24)}টি শব্দ দেখুন</button></p>` : ''}` : emptyBox('এই অধ্যায়ের শব্দ শীঘ্রই যোগ হবে।', '')}<p><a href="#vocab">সব অধ্যায়ের শব্দ দেখুন</a></p></div>
     </div></section>`;
+  const cwm = document.getElementById('cwm');
+  if (cwm) cwm.addEventListener('click', () => { document.getElementById('cw').insertAdjacentHTML('beforeend', words.slice(24).map(wordCard).join('')); cwm.remove(); });
   if (c.mcq.length) quiz(document.getElementById('mcq'), c.mcq, { instant: true });
   if (c.board?.length) quiz(document.getElementById('bq'), c.board, { instant: true });
   if (c.admission?.length) quiz(document.getElementById('aq'), c.admission, { instant: true, allowNeg: true });

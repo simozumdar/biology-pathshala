@@ -338,8 +338,8 @@ function shop() {
       <li>টাকা পাঠানোর পর বিকাশ যে <b>ট্রানজ্যাকশন আইডি (TrxID)</b> দেবে, সেটা ফর্মে লিখে জমা দিন।</li>
       <li>হোয়াটসঅ্যাপ খুলে যাবে, সেখানে <b>Send</b> চাপুন। টাকা মিলিয়ে দেখে আপনার হোয়াটসঅ্যাপে PDF পাঠিয়ে দেওয়া হবে।</li>
     </ol>
-    <h2>অর্ডার ফর্ম</h2>
-    <form class="regform" id="of">
+    <h2 id="order">অর্ডার ফর্ম</h2>
+    <form class="regform orderbox" id="of">
       <fieldset class="pick"><legend>বই বেছে নিন</legend>${items.map(it => `<label class="chk"><input type="checkbox" name="it" value="${it.id}"><span>${esc(it.book.part)} (${esc(it.book.grade.replace('র জন্য', ''))}): ${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></label>`).join('')}</fieldset>
       <p class="total">মোট: <b id="tot">০ টাকা</b></p>
       <label>নাম<input name="name" required autocomplete="name"></label>
@@ -347,7 +347,7 @@ function shop() {
       <label>যে বিকাশ নাম্বার থেকে টাকা পাঠিয়েছেন<input name="from" type="tel" inputmode="tel" required pattern="[0-9+\\- ]{10,16}" title="যেমন: 01XXXXXXXXX"></label>
       <label>বিকাশ ট্রানজ্যাকশন আইডি (TrxID)<input name="trx" required autocapitalize="characters" spellcheck="false" pattern="[A-Za-z0-9]{6,14}" title="বিকাশের মেসেজে থাকা TrxID, যেমন: BKA1X2Y3Z4"></label>
       <label id="adl" hidden>হার্ড কপির ডেলিভারি ঠিকানা<textarea name="address" rows="3" placeholder="বাসা/রোড, এলাকা, উপজেলা, জেলা"></textarea></label>
-      <p class="note" id="adn" hidden>হার্ড কপির ডেলিভারি চার্জ ও সময় হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।</p>
+      <p class="note" id="adn" hidden>বায়োলজি অ্যাটলাসের হার্ড কপিতে ডেলিভারি ফ্রি। অন্য বইয়ের হার্ড কপির ডেলিভারি চার্জ ও সময় হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।</p>
       <button class="btn" type="submit">অর্ডার জমা দিন</button>
       <div id="ordmsg" role="status"></div></form>
     </div></section>`;
@@ -388,13 +388,16 @@ function shop() {
   });
 }
 
-function atlas() {
-  const A = S.atlas, pg = n => `atlas-${String(n).padStart(2, '0')}.jpg`;
-  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / <a href="#book">বই কিনুন</a> / বায়োলজি অ্যাটলাস: নমুনা</div>
-    <h1>বায়োলজি অ্যাটলাস: নমুনা পাতা</h1><p>নবম-দশম শ্রেণির জীববিজ্ঞানের ১৪টি অধ্যায়, রঙিন লেবেলযুক্ত চিত্র, প্রবাহচিত্র আর তুলনার ছকে। নিচে বই থেকে বাছাই করা কয়েকটি পাতা; ছবিতে চাপ দিলে বড় করে দেখা যাবে।</p>
-    <div class="btns"><a class="btn" href="#book">পূর্ণ বই কিনুন</a><a class="btn alt" href="${A.pdf}" target="_blank" rel="noopener">নমুনা PDF ডাউনলোড</a></div></div></section>
-    <section class="band"><div class="wrap"><div class="gal">${A.captions.map((c, i) => `<a href="${pg(i + 1)}" target="_blank" rel="noopener"><img src="${pg(i + 1)}" alt="নমুনা পাতা: ${esc(c)}" loading="lazy" width="900" height="1273"><span>${esc(c)}</span></a>`).join('')}</div>
-    <div class="pdfbox" style="margin-top:22px"><div><b>পূর্ণ বই: PDF ${bn(99)} টাকা • হার্ড কপি ${bn(400)} টাকা (ডেলিভারি ফ্রি)</b><span>বিকাশে Send Money করে অর্ডার ফর্ম পূরণ করুন</span></div><a class="btn" href="#book">বই কিনুন</a></div></div></section>`;
+function preview(id) {
+  const P = S.previews[id]; if (!P) return notFound();
+  const b = S.shop.books.find(x => x.id === P.book), pg = n => `${P.img}-${String(n).padStart(2, '0')}.jpg`;
+  const others = Object.entries(S.previews).filter(([k]) => k !== id);
+  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / <a href="#book">বই কিনুন</a> / ${esc(P.title)}: নমুনা</div>
+    <h1>${esc(P.title)}: নমুনা পাতা</h1><p>${esc(P.intro)} নিচে বই থেকে বাছাই করা কয়েকটি পাতা; ছবিতে চাপ দিলে বড় করে দেখা যাবে।</p>
+    <div class="btns"><a class="btn" href="#book">পূর্ণ বই কিনুন</a><a class="btn alt" href="${P.pdf}" target="_blank" rel="noopener">নমুনা PDF ডাউনলোড</a></div></div></section>
+    <section class="band"><div class="wrap"><div class="gal">${P.captions.map((c, i) => `<a href="${pg(i + 1)}" target="_blank" rel="noopener"><img src="${pg(i + 1)}" alt="নমুনা পাতা: ${esc(c)}" loading="lazy" width="900" height="1273"><span>${esc(c)}</span></a>`).join('')}</div>
+    <div class="pdfbox" style="margin-top:22px"><div><b>পূর্ণ বই: ${b.items.map(it => `${esc(it.kind)} ${bn(it.price)} টাকা`).join(' • ')}</b><span>বিকাশে Send Money করে অর্ডার ফর্ম পূরণ করুন</span></div><a class="btn" href="#book">বই কিনুন</a></div>
+    <h2 style="margin-top:28px">অন্য বইয়ের নমুনা</h2><div class="grid">${others.map(([k, o]) => `<a class="card" href="${k === 'atlas' ? '#atlas' : '#prev-' + k}"><h3>${esc(o.title)}</h3><p>নমুনা পাতা দেখুন</p></a>`).join('')}</div></div></section>`;
 }
 
 function notFound() { app.innerHTML = `<section class="band"><div class="wrap"><h1>পেজটি পাওয়া যায়নি</h1><p><a href="#home">হোমে ফিরে যান</a></p></div></section>`; }
@@ -409,14 +412,15 @@ function route() {
   else if (h === 'vocab') vocab();
   else if (h === 'about') about();
   else if (h === 'book') shop();
-  else if (h === 'atlas') atlas();
+  else if (h === 'atlas') preview('atlas');
+  else if (h.startsWith('prev-')) preview(h.slice(5));
   else if (h === 'reg' || h.startsWith('reg-')) register(h.slice(4));
   else notFound();
   const navKey = h.startsWith('ch-') ? (S.chapters[h.slice(3)]?.cls || '') : h;
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + navKey));
   document.querySelectorAll('#nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
   document.querySelector('.regbtn').toggleAttribute('aria-current', h.startsWith('reg'));
-  document.querySelector('.bookbtn').toggleAttribute('aria-current', h === 'book' || h === 'atlas');
+  document.querySelector('.bookbtn').toggleAttribute('aria-current', h === 'book' || h === 'atlas' || h.startsWith('prev-'));
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

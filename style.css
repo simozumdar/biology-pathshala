@@ -197,3 +197,8 @@ details .ans{background:var(--mint);border-radius:10px;padding:10px 14px;margin-
 .gal a:hover{transform:translateY(-3px)}
 .gal img{width:100%;height:auto;display:block;border-radius:6px}
 .gal span{display:block;text-align:center;font:600 14px 'Hind Siliguri',sans-serif;margin-top:6px}
+.orderbox{max-width:560px;background:light-dark(linear-gradient(160deg,#fff3d6,#ffe6c7),linear-gradient(160deg,#2b2312,#2a1a12));border:2px solid light-dark(#e0a43a,#b07a24);border-radius:18px;padding:22px;box-shadow:0 6px 22px light-dark(rgba(224,164,58,.25),rgba(0,0,0,.35))}
+.orderbox input,.orderbox textarea{background:light-dark(#fff,#16110a);border-color:light-dark(#e8c27a,#5a4524)}
+.orderbox .pick{border:1.5px solid light-dark(#e8c27a,#5a4524);border-radius:12px;background:light-dark(rgba(255,255,255,.6),rgba(0,0,0,.2))}
+.orderbox .total{font-size:18px}.orderbox .total b{color:light-dark(#b4501f,#ffb27a)}
+.orderbox .btn{background:light-dark(#d94f33,#ff7a5c);color:#fff;font-size:17px;min-height:50px}

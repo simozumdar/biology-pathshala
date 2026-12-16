@@ -190,3 +190,10 @@ details .ans{background:var(--mint);border-radius:10px;padding:10px 14px;margin-
 .chk input{width:20px;height:20px;min-height:0;flex:none}.chk span{flex:1}
 .total{font-size:18px;margin:0}.total b{color:var(--leaf)}
 .regform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+
+.prev{margin-top:10px;display:inline-block}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.gal a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .15s}
+.gal a:hover{transform:translateY(-3px)}
+.gal img{width:100%;height:auto;display:block;border-radius:6px}
+.gal span{display:block;text-align:center;font:600 14px 'Hind Siliguri',sans-serif;margin-top:6px}

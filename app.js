@@ -117,6 +117,7 @@ function home() {
     <section class="band"><div class="wrap"><h2>কোন শ্রেণি পড়বেন?</h2><div class="grid">
       ${S.classes.map(c => `<a class="card" href="#${c.id}"><h3>${esc(c.name)}</h3><p>${esc(c.sub)} · অধ্যায় ${bn(chList(c).length)}টি</p></a>`).join('')}
       <a class="card" href="#admission"><h3>ভর্তি প্রস্তুতি ও বিগত প্রশ্ন</h3><p>মেডিকেল ও বিশ্ববিদ্যালয়</p></a>
+      <a class="card" href="#atlas"><h3>বায়োলজি অ্যাটলাস (নতুন বই)</h3><p>নবম-দশম শ্রেণির জীববিজ্ঞান রঙিন চিত্রে: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#vocab"><h3>শব্দভান্ডার</h3><p>${bn(S.vocab.length)}টি জীববৈজ্ঞানিক শব্দ, ইংরেজি ও বাংলায়</p></a>
     </div></div></section>
     <section class="band" style="padding-top:0"><div class="wrap"><h2>নতুন সংযোজন</h2><div class="grid">
@@ -325,11 +326,11 @@ function register(id) {
 function shop() {
   const B = S.shop, items = B.books.flatMap(b => b.items.map(it => ({ ...it, book: b })));
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / বই কিনুন</div>
-    <h1>বই কিনুন: জীববিজ্ঞানের শব্দমূল ও শব্দার্থ</h1><p>Biological Etymology: প্রতিটি পরিভাষার বাংলা অর্থ, শব্দমূল আর সংক্ষিপ্ত ব্যাখ্যা, অধ্যায় অনুযায়ী সাজানো। শেষে A–Z সূচি।</p></div></section>
+    <h1>বই কিনুন</h1><p>বায়োলজি অ্যাটলাস (চিত্রে জীববিজ্ঞান) এবং জীববিজ্ঞানের শব্দমূল ও শব্দার্থ (Biological Etymology)। PDF হোয়াটসঅ্যাপে পাঠানো হয়, হার্ড কপি ঠিকানায় পৌঁছে যায়।</p></div></section>
     <section class="band"><div class="wrap">
     <div class="books">${B.books.map(b => `<div class="book"><img src="${b.cover}" alt="${esc(b.part)} বইয়ের প্রচ্ছদ" loading="lazy" width="300" height="425">
       <div><h2>${esc(b.part)} <small>${esc(b.grade)}</small></h2><p class="muted">${esc(b.info)}</p>
-      <ul class="prices">${b.items.map(it => `<li><span>${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></li>`).join('')}</ul></div></div>`).join('')}</div>
+      <ul class="prices">${b.items.map(it => `<li><span>${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></li>`).join('')}</ul>${b.preview ? `<a class="btn alt prev" href="${b.preview}">নমুনা পাতা দেখুন</a>` : ''}</div></div>`).join('')}</div>
     <h2>কীভাবে কিনবেন</h2>
     <ol class="steps">
       <li>নিচের ফর্মে কোন বই চান তা বেছে নিন। মোট টাকা নিজে থেকেই দেখাবে।</li>
@@ -387,6 +388,15 @@ function shop() {
   });
 }
 
+function atlas() {
+  const A = S.atlas, pg = n => `atlas-${String(n).padStart(2, '0')}.jpg`;
+  app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / <a href="#book">বই কিনুন</a> / বায়োলজি অ্যাটলাস: নমুনা</div>
+    <h1>বায়োলজি অ্যাটলাস: নমুনা পাতা</h1><p>নবম-দশম শ্রেণির জীববিজ্ঞানের ১৪টি অধ্যায়, রঙিন লেবেলযুক্ত চিত্র, প্রবাহচিত্র আর তুলনার ছকে। নিচে বই থেকে বাছাই করা কয়েকটি পাতা; ছবিতে চাপ দিলে বড় করে দেখা যাবে।</p>
+    <div class="btns"><a class="btn" href="#book">পূর্ণ বই কিনুন</a><a class="btn alt" href="${A.pdf}" target="_blank" rel="noopener">নমুনা PDF ডাউনলোড</a></div></div></section>
+    <section class="band"><div class="wrap"><div class="gal">${A.captions.map((c, i) => `<a href="${pg(i + 1)}" target="_blank" rel="noopener"><img src="${pg(i + 1)}" alt="নমুনা পাতা: ${esc(c)}" loading="lazy" width="900" height="1273"><span>${esc(c)}</span></a>`).join('')}</div>
+    <div class="pdfbox" style="margin-top:22px"><div><b>পূর্ণ বই: PDF ${bn(99)} টাকা • হার্ড কপি ${bn(400)} টাকা (ডেলিভারি ফ্রি)</b><span>বিকাশে Send Money করে অর্ডার ফর্ম পূরণ করুন</span></div><a class="btn" href="#book">বই কিনুন</a></div></div></section>`;
+}
+
 function notFound() { app.innerHTML = `<section class="band"><div class="wrap"><h1>পেজটি পাওয়া যায়নি</h1><p><a href="#home">হোমে ফিরে যান</a></p></div></section>`; }
 
 function route() {
@@ -399,13 +409,14 @@ function route() {
   else if (h === 'vocab') vocab();
   else if (h === 'about') about();
   else if (h === 'book') shop();
+  else if (h === 'atlas') atlas();
   else if (h === 'reg' || h.startsWith('reg-')) register(h.slice(4));
   else notFound();
   const navKey = h.startsWith('ch-') ? (S.chapters[h.slice(3)]?.cls || '') : h;
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + navKey));
   document.querySelectorAll('#nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
   document.querySelector('.regbtn').toggleAttribute('aria-current', h.startsWith('reg'));
-  document.querySelector('.bookbtn').toggleAttribute('aria-current', h === 'book');
+  document.querySelector('.bookbtn').toggleAttribute('aria-current', h === 'book' || h === 'atlas');
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

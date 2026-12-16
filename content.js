@@ -95,6 +95,9 @@ BP.admission = {
    bkash: যে নাম্বারে টাকা পাঠাতে হবে; whatsapp: যে নাম্বারে অর্ডারের মেসেজ যাবে।
    অর্ডার জমা হয় Google Sheet 'বায়োলজি পাঠশালা বই অর্ডার'-এ।
    দাম বদলাতে নিচের items-এর price বদলান (ইংরেজি অঙ্কে)। */
+BP.atlas = { pages: 14, pdf: 'Biology-Atlas-Sample.pdf',
+  captions: ['প্রচ্ছদ', 'পাঁচ রাজ্য ও রাজ্য চেনার চাবি', 'উদ্ভিদকোষ ও প্রাণিকোষ', 'মাইটোসিস', 'সালোকসংশ্লেষণ', 'পরিপাকতন্ত্র', 'হৃৎপিণ্ড', 'ফুসফুস', 'বৃক্ক', 'মানব কঙ্কাল', 'মস্তিষ্ক', 'ভ্রূণের বিকাশ', 'DNA ডাবল হেলিক্স', 'পূর্ণ বই পেতে'] };
+
 BP.shop = {
   bkash: '01811134234',
   bkashType: 'Personal',
@@ -102,6 +105,8 @@ BP.shop = {
   formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSdd4XGO-sCjnc6-M0WnJ2w_npfyx-t1YsbQj8tGhb88t7Szkw/formResponse',
   fields: { name: 'entry.177908771', phone: 'entry.685368563', order: 'entry.1719520254', total: 'entry.93977373', from: 'entry.1037117011', trx: 'entry.1531607386', address: 'entry.1959149890' },
   books: [
+    { id: 'atlas', part: 'বায়োলজি অ্যাটলাস', grade: 'নবম-দশম শ্রেণির জন্য', cover: 'cover-atlas.jpg', preview: '#atlas', info: '১৪টি অধ্যায় • রঙিন লেবেলযুক্ত চিত্র, প্রবাহচিত্র ও তুলনার ছক • ১৩০ পৃষ্ঠা',
+      items: [{ id: 'atlaspdf', kind: 'PDF', price: 99 }, { id: 'atlashard', kind: 'হার্ড কপি (ডেলিভারি ফ্রি)', price: 400 }] },
     { id: 'p1', part: 'পার্ট ১', grade: 'নবম-দশম শ্রেণির জন্য', cover: 'cover-part1.jpg', info: '১৪টি অধ্যায় • ৭৩২টি পরিভাষা • ৫১ পৃষ্ঠা',
       items: [{ id: 'p1pdf', kind: 'PDF', price: 50 }, { id: 'p1hard', kind: 'হার্ড কপি', price: 200 }] },
     { id: 'p2', part: 'পার্ট ২', grade: 'একাদশ-দ্বাদশ শ্রেণির জন্য', cover: 'cover-part2.jpg', info: '২৪টি অধ্যায় (১ম ও ২য় পত্র) • ২,৪৮৪টি পরিভাষা • ১৩০ পৃষ্ঠা',

@@ -116,6 +116,7 @@ function home() {
     <section class="band"><div class="wrap"><h2>কোন শ্রেণি পড়বেন?</h2><div class="grid">
       ${S.classes.map(c => `<a class="card" href="#${c.id}"><h3>${esc(c.name)}</h3><p>${esc(c.sub)} · অধ্যায় ${bn(chList(c).length)}টি</p></a>`).join('')}
       <a class="card" href="#admission"><h3>ভর্তি প্রস্তুতি ও বিগত প্রশ্ন</h3><p>মেডিকেল ও বিশ্ববিদ্যালয়</p></a>
+      <a class="card" href="#prev-mq"><h3>মেডিকেল ভর্তি প্রশ্ন ব্যাংক (নতুন বই)</h3><p>২৭ বছরের MBBS ভর্তি প্রশ্ন, উত্তর ও টীকাসহ: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#atlas"><h3>বায়োলজি অ্যাটলাস (নতুন বই)</h3><p>নবম-দশম শ্রেণির জীববিজ্ঞান রঙিন চিত্রে: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#vocab"><h3>শব্দভান্ডার</h3><p>${bn(S.vocab.length)}টি জীববৈজ্ঞানিক শব্দ, ইংরেজি ও বাংলায়</p></a>
     </div></div></section>`;
@@ -321,7 +322,7 @@ function register(id) {
 function shop() {
   const B = S.shop, items = B.books.flatMap(b => b.items.map(it => ({ ...it, book: b })));
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / বই কিনুন</div>
-    <h1>বই কিনুন</h1><p>বায়োলজি অ্যাটলাস (চিত্রে জীববিজ্ঞান) এবং জীববিজ্ঞানের শব্দমূল ও শব্দার্থ (Biological Etymology)। PDF হোয়াটসঅ্যাপে পাঠানো হয়, হার্ড কপি ঠিকানায় পৌঁছে যায়।</p></div></section>
+    <h1>বই কিনুন</h1><p>মেডিকেল ভর্তি পরীক্ষার প্রশ্ন ব্যাংক, বায়োলজি অ্যাটলাস (চিত্রে জীববিজ্ঞান) এবং জীববিজ্ঞানের শব্দমূল ও শব্দার্থ (Biological Etymology)। PDF হোয়াটসঅ্যাপে পাঠানো হয়, হার্ড কপি ঠিকানায় পৌঁছে যায়।</p></div></section>
     <section class="band"><div class="wrap">
     <div class="books">${B.books.map(b => `<div class="book"><img src="${b.cover}" alt="${esc(b.part)} বইয়ের প্রচ্ছদ" loading="lazy" width="300" height="425">
       <div><h2>${esc(b.part)} <small>${esc(b.grade)}</small></h2><p class="muted">${esc(b.info)}</p>

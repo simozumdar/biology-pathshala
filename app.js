@@ -158,7 +158,7 @@ function chapter(id) {
   const cls = clsOf(c.cls);
   const words = S.vocab.filter(v => (c.vocab || []).includes(v.en) || v.ch === id);
   const vid = c.video ? `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId(c.video))}" title="${esc(c.title)} ভিডিও" allowfullscreen loading="lazy"></iframe>`
-    : `<div class="vidph"><div><b>এই অধ্যায়ের ভিডিও শীঘ্রই যোগ হবে।</b><br>এখন সব ভিডিও দেখুন <a href="${S.site.youtube}">Biologybangla ইউটিউব চ্যানেলে</a>।</div></div>`;
+    : `<div class="vidph"><div><b>এই অধ্যায়ের ভিডিও শীঘ্রই যোগ হবে।</b><br>এখন সব ভিডিও দেখুন <a href="${S.site.youtube}">বায়োলজি পাঠশালা ইউটিউব চ্যানেলে</a>।</div></div>`;
   const secs = [['notes', 'নোট'], ['video', 'ভিডিও'], ['hard', 'গুরুত্বপূর্ণ ও কঠিন'], ['exam', 'পরীক্ষা'], ['words', 'শব্দভান্ডার']];
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / <a href="#${cls.id}">${esc(cls.name)}</a> / অধ্যায় ${bn(c.no)}</div>
     <h1>${esc(c.title)}</h1><p>${esc(c.summary || '')}</p>${c.sampleNote ? `<p class="note">${esc(c.sampleNote)}</p>` : ''}

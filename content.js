@@ -7,8 +7,8 @@ window.BP = window.BP || {};
 BP.site = {
   name: 'বায়োলজি পাঠশালা',
   tagline: 'SSC, HSC ও ভর্তি পরীক্ষার জীববিজ্ঞান, বাংলায়',
-  youtube: 'https://www.youtube.com/@Biologybangla',
-  facebook: 'https://www.facebook.com/banglabiology',
+  youtube: 'https://www.youtube.com/@biologypathshala1',
+  facebook: 'https://www.facebook.com/biologypathshala1',
   portfolio: 'https://simozumdar.github.io'
 };
 

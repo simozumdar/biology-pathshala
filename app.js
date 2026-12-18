@@ -105,7 +105,6 @@ const teacherCard = () => `<div class="teacher">
   </div></div>`;
 
 function home() {
-  const latest = Object.entries(S.chapters).filter(([, c]) => c.notes.length).slice(-4);
   app.innerHTML = `<section class="band hero"><div class="wrap"><div>
       <h1>${esc(S.site.name)}</h1>
       <p class="lead">${esc(S.site.tagline)}। নোট পড়ুন, ভিডিও দেখুন, তারপর পরীক্ষা দিয়ে নিজেকে যাচাই করুন।</p>
@@ -119,10 +118,6 @@ function home() {
       <a class="card" href="#admission"><h3>ভর্তি প্রস্তুতি ও বিগত প্রশ্ন</h3><p>মেডিকেল ও বিশ্ববিদ্যালয়</p></a>
       <a class="card" href="#atlas"><h3>বায়োলজি অ্যাটলাস (নতুন বই)</h3><p>নবম-দশম শ্রেণির জীববিজ্ঞান রঙিন চিত্রে: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#vocab"><h3>শব্দভান্ডার</h3><p>${bn(S.vocab.length)}টি জীববৈজ্ঞানিক শব্দ, ইংরেজি ও বাংলায়</p></a>
-    </div></div></section>
-    <section class="band" style="padding-top:0"><div class="wrap"><h2>নতুন সংযোজন</h2><div class="grid">
-      ${latest.map(([id, c]) => `<a class="card" href="#ch-${id}"><h3>${esc(c.title)}</h3><p>${esc(clsOf(c.cls).name)} · অধ্যায় ${bn(c.no)}</p>${tags(c)}</a>`).join('')}
-      <a class="card" href="${S.site.youtube}"><h3>ইউটিউব চ্যানেল</h3><p>সব ভিডিও লেকচার: Biologybangla</p></a>
     </div></div></section>`;
   const q = document.getElementById('q'), res = document.getElementById('res');
   q.closest('form').addEventListener('submit', e => e.preventDefault());

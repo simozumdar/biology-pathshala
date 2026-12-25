@@ -129,7 +129,7 @@ BP.shop = {
     { id: 'sj1', part: 'সহজে জীববিজ্ঞান, পার্ট ১ (উদ্ভিদবিজ্ঞান)', grade: 'একাদশ-দ্বাদশ শ্রেণির জন্য', cover: 'cover-sj1.jpg', preview: '#prev-sj1', info: 'জীববিজ্ঞান প্রথম পত্রের ১২টি অধ্যায় • লেবেলযুক্ত চিত্র, তুলনার ছক ও ঝটপট যাচাই • ৩২৬ পৃষ্ঠা',
       items: [{ id: 'sj1pdf', kind: 'PDF', price: 100 }, { id: 'sj1hard', kind: 'হার্ড কপি', price: 400 }] },
     { id: 'sj2', part: 'সহজে জীববিজ্ঞান, পার্ট ২ (প্রাণীবিজ্ঞান)', grade: 'একাদশ-দ্বাদশ শ্রেণির জন্য', cover: 'cover-sj2.jpg', preview: '#prev-sj2', info: 'জীববিজ্ঞান দ্বিতীয় পত্রের ১২টি অধ্যায় • এক পাতায় পুরো অধ্যায়, লেবেলযুক্ত চিত্র ও ঝটপট যাচাই • ৬৩৫ পৃষ্ঠা',
-      items: [{ id: 'sj2pdf', kind: 'PDF', price: 100 }, { id: 'sj2hard', kind: 'হার্ড কপি', price: 400 }] },
+      items: [{ id: 'sj2pdf', kind: 'PDF', price: 100 }, { id: 'sj2hard', kind: 'হার্ড কপি', price: 600 }] },
     { id: 'mq', part: 'মেডিকেল ভর্তি প্রশ্ন ব্যাংক', grade: 'MBBS ভর্তি পরীক্ষার জন্য', cover: 'cover-mq.jpg', preview: '#prev-mq', info: '২০০০-০১ থেকে ২০২৬-২৭, ২৭টি শিক্ষাবর্ষের প্রশ্ন • প্রতি বছরের উত্তরমালা ও টীকা • ২২৪ পৃষ্ঠা',
       items: [{ id: 'mqpdf', kind: 'PDF', price: 50 }, { id: 'mqhard', kind: 'হার্ড কপি', price: 300 }] },
     { id: 'atlas', part: 'বায়োলজি অ্যাটলাস', grade: 'নবম-দশম শ্রেণির জন্য', cover: 'cover-atlas.jpg', preview: '#atlas', info: '১৪টি অধ্যায় • রঙিন লেবেলযুক্ত চিত্র, প্রবাহচিত্র ও তুলনার ছক • ১৩০ পৃষ্ঠা',

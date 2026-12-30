@@ -19,6 +19,8 @@ const go = async h => { await p.goto(base + '#' + h); await p.waitForTimeout(150
 const shot = async n => { if (shots) await p.screenshot({ path: `${shots}/${n}.png` }); };
 const text = () => p.locator('#app').innerText();
 await go('home'); await shot('1-home');
+const cssText = fs.readFileSync(path.join(root, 'style.css'), 'utf8').split('@supports (color:light-dark')[0];
+assert(!cssText.includes('light-dark(') && cssText.includes('--leaf:#1d6b43'), 'পুরনো WebView-এর রং');
 assert.equal(outside.length, 0, 'শুরুতে ইন্টারনেট লাগে না');
 const hashes = await p.evaluate(() => ['home', ...BP.classes.map(c => c.id), ...Object.keys(BP.chapters).map(k => 'ch-' + k), 'admission', 'vocab', 'about', 'book', 'atlas', ...Object.keys(BP.previews).map(k => 'prev-' + k), 'reg', 'reg-910', 'reg-1112', 'my', 'privacy']);
 for (const h of hashes) {

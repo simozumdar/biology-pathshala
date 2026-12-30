@@ -18,8 +18,17 @@ fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(path.join(www, 'fonts'), { recursive: true });
 
 /* অপরিবর্তিত কনটেন্ট ও ছবি। নমুনা PDF নেওয়া হয় না: শেষ পাতায় PDF বইয়ের দাম ও বিকাশ নম্বর আছে (স্টোরের নিয়ম)। */
-for (const f of ['ssc.js', 'hsc1.js', 'hsc2.js', 'words.js', 'words2.js', 'content.js', 'style.css']) fs.copyFileSync(path.join(site, f), path.join(www, f));
+for (const f of ['ssc.js', 'hsc1.js', 'hsc2.js', 'words.js', 'words2.js', 'content.js']) fs.copyFileSync(path.join(site, f), path.join(www, f));
 for (const f of fs.readdirSync(site)) if (f.endsWith('.jpg')) fs.copyFileSync(path.join(site, f), path.join(www, f));
+
+/* পুরনো ফোনের WebView (Chrome 123-এর আগে) light-dark() বোঝে না, তখন কোনো রং আসে না।
+   তাই প্রতিটি নিয়মে আগে হালকা রঙের মান বসানো হয়; নতুন ফোনে পরের light-dark() কাজ করে। */
+const ld = /light-dark\(((?:[^(),]|\((?:[^()]|\([^()]*\))*\))+),((?:[^(),]|\((?:[^()]|\([^()]*\))*\))+)\)/g;
+let css = read('style.css');
+const light = css.replace(ld, (_, a) => a).replace('color-scheme:light dark', 'color-scheme:light');
+if (light.includes('light-dark(')) throw new Error('style.css: light-dark() বদলানো যায়নি');
+css = light + '\n@supports (color:light-dark(#fff,#000)){\n' + css + '\n}\n';
+write('style.css', css);
 
 /* ফন্ট অ্যাপের ভেতরেই, যাতে ইন্টারনেট ছাড়া চলে */
 let fonts = '';

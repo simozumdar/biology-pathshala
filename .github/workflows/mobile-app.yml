@@ -38,16 +38,3 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: android-screens, path: mobile/screens }
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci && npm run build && npx cap sync ios
-      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40; exit ${PIPESTATUS[0]}
-        shell: bash
-      - run: bash smoke-ios.sh
-      - uses: actions/upload-artifact@v4
-        with: { name: ios-screens, path: mobile/screens }

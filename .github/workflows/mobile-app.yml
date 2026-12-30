@@ -16,6 +16,10 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,11 +30,11 @@ jobs:
       - run: cd android && ./gradlew --no-daemon assembleDebug bundleRelease
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk biology-pathshala.apk
       - uses: actions/upload-artifact@v4
-        with: { name: android-apk, path: mobile/biology-pathshala.apk }
+        with: { name: 'android-apk-${{ matrix.api }}', path: mobile/biology-pathshala.apk }
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           profile: pixel_6
           arch: x86_64
           target: google_apis
@@ -38,4 +42,4 @@ jobs:
           script: bash smoke-android.sh
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: android-screens, path: mobile/screens }
+        with: { name: 'android-screens-${{ matrix.api }}', path: mobile/screens }

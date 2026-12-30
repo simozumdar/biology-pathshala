@@ -11,7 +11,7 @@ iOS এখন নেই। পরে লাগলে `npm i @capacitor/ios && np
 
 `npm ci && npm run build && npm test`। তারপর `npm run sync`।
 
-`main` বা `claude/` ব্রাঞ্চে push করলে GitHub Actions-এ APK তৈরি হয় (Actions > Mobile app > Artifacts > android-apk)।
+`main` বা `claude/` ব্রাঞ্চে push করলে GitHub Actions-এ APK তৈরি হয় (Actions > Mobile app > Artifacts > android-apk-36)।
 
 ## ওয়েবসাইটের সাথে পার্থক্য
 

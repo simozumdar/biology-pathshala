@@ -72,5 +72,5 @@ app.addEventListener('click', e => {
 
 if (Capacitor.getPlatform() === 'android') App.addListener('backButton', ({ canGoBack }) => {
   if (closeZoom()) return;
-  if (hash() === 'home' || !canGoBack) App.exitApp(); else history.back();
+  if (hash() === 'home') App.exitApp(); else if (canGoBack) history.back(); else location.hash = 'home';
 });

@@ -5,6 +5,6 @@ mkdir -p screens
 adb install -r biology-pathshala.apk
 adb shell svc wifi disable; adb shell svc data disable
 adb shell am start -W -n com.biologypathshala.app/.MainActivity
-sleep 5; adb exec-out screencap -p > screens/device.png
-node smoke-android.mjs || { adb logcat -d | grep -E 'Capacitor|chromium|FATAL|AndroidRuntime|DEBUG  ' | tail -40; exit 1; }
+sleep 8; adb exec-out screencap -p > screens/device.png
+node smoke-android.mjs || { adb logcat -d | grep -E 'Capacitor|FATAL|AndroidRuntime' | tail -40; exit 1; }
 ! adb logcat -d | grep -E 'FATAL EXCEPTION|Render process'

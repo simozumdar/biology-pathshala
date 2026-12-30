@@ -1,0 +1,7 @@
+{
+  "appId": "com.biologypathshala.app",
+  "appName": "বায়োলজি পাঠশালা",
+  "webDir": "www",
+  "backgroundColor": "#123e2f",
+  "plugins": { "SystemBars": { "insetsHandling": "css" } }
+}

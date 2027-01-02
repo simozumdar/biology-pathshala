@@ -26,9 +26,12 @@ assert(info.native && info.h1 === 'বায়োলজি পাঠশাল�
 assert.notEqual(info.hero, 'rgba(0, 0, 0, 0)', 'রং আসেনি');
 await wait(1500); await shot('home');
 for (const h of ['ch-hsc1-01', 'book']) { await js(`(() => { const a = document.createElement('a'); a.href = '#${h}'; document.body.append(a); a.click(); a.remove(); })()`); await wait(1500); assert.notEqual(await js(`document.querySelector('h1').textContent`), info.h1); await shot(h); }
+/* ব্যাক চাপার আগে অ্যাপের জানালাই সামনে আছে কি না দেখে; সদ্য চালু এমুলেটরে সিস্টেমের জানালা সামনে থাকলে চাপ অ্যাপে পৌঁছায় না */
+const focus = () => adb('shell', 'dumpsys', 'window').match(/mCurrentFocus=.*/)?.[0] || 'mCurrentFocus নেই';
+const back = async () => { await until('অ্যাপ সামনে', () => { const f = focus(); if (!f.includes('com.biologypathshala.app')) throw new Error(f); return true; }, 20); adb('shell', 'input', 'keyevent', '4'); };
 assert(await js(`document.images.length > 0 && [...document.images].slice(0, 2).every(i => i.naturalWidth > 0)`), 'ছবি আসেনি');
-adb('shell', 'input', 'keyevent', '4'); await until('ব্যাক বোতামে আগের পাতা', () => js(`location.hash === '#ch-hsc1-01'`), 10);
-adb('shell', 'input', 'keyevent', '4'); await until('ব্যাক বোতামে হোম', () => js(`['', '#home'].includes(location.hash)`), 10);
+await back(); await until('ব্যাক বোতামে আগের পাতা', () => js(`location.hash === '#ch-hsc1-01'`), 10);
+await back(); await until('ব্যাক বোতামে হোম', () => js(`['', '#home'].includes(location.hash)`), 10);
 assert.deepEqual(errors, []);
-adb('shell', 'input', 'keyevent', '4'); await until('হোমে ব্যাক চাপলে অ্যাপ বন্ধ', () => !/ResumedActivity.*biologypathshala/.test(adb('shell', 'dumpsys', 'activity', 'activities')), 10);
+await back(); await until('হোমে ব্যাক চাপলে অ্যাপ বন্ধ', () => !/ResumedActivity.*biologypathshala/.test(adb('shell', 'dumpsys', 'activity', 'activities')), 10);
 if (!process.exitCode) console.log('Android-এ অ্যাপ ঠিকমতো চলেছে'); process.exit(0);

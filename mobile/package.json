@@ -1,0 +1,23 @@
+{
+  "name": "biology-pathshala-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "বায়োলজি পাঠশালা মোবাইল অ্যাপ",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node build.mjs && cap sync",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "@fontsource/hind-siliguri": "^6.0.0",
+    "@fontsource/noto-sans-bengali": "^6.0.1",
+    "esbuild": "^0.28.2"
+  }
+}

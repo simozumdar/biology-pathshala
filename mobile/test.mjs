@@ -26,7 +26,7 @@ const hashes = await p.evaluate(() => ['home', ...BP.classes.map(c => c.id), ...
 for (const h of hashes) {
   await go(h); const t = await text();
   assert(!t.includes('পেজটি পাওয়া যায়নি'), h);
-  assert(!/PDF|পিডিএফ/.test(t), `${h}: PDF-এর উল্লেখ`);
+  assert(!/PDF|পিডিএফ/.test(await p.locator('#app').textContent()), `${h}: PDF-এর উল্লেখ`); // textContent: বন্ধ থাকা শিটের তালিকাসহ
   if (h.startsWith('reg')) assert(!t.includes('টাকা') || t.includes('কোনো টাকা নেওয়া হয় না'), h);
   assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${h}: পাশে বেরিয়ে গেছে`);
 }
@@ -35,7 +35,9 @@ const mcq = p.locator('#mcq'); await mcq.locator('.mq').first().locator('.opt').
 await go('my'); await shot('3-my'); let t = await text(); assert(t.includes('জীবকোষ ও টিস্যু') && /\/ [০-৯]+/.test(t), 'ফল জমা');
 await go('prev-sj1'); await p.locator('.gal a').first().click(); assert(await p.locator('.zoom img').isVisible()); await p.click('.zoom button'); assert.equal(await p.locator('.zoom').count(), 0);
 await go('book'); await shot('4-book');
-assert.equal(await p.locator('input[name=it]').count(), 7); assert.equal(await p.locator('input[name=it][value$=pdf]').count(), 0);
+const [nb, ns] = await p.evaluate(() => [BP.shop.books.length, BP.shop.books.reduce((a, b) => a + (b.sheets?.list.length || 0), 0)]);
+assert(nb > 0); assert.equal(await p.locator('input[name=it]').count(), nb + ns); assert.equal(await p.locator('input[name=it][value$=pdf]').count(), 0);
+await p.click('[data-sheets=rb]'); await p.waitForTimeout(300); await shot('4b-sheets'); await p.check('input[value=rb-s1-hard]'); assert.equal(await p.locator('#tot').textContent(), '১০০ টাকা'); await p.uncheck('input[value=rb-s1-hard]');
 await p.check('input[value=sj1hard]'); assert(await p.locator('textarea[name=address]').isVisible());
 for (const [k, v] of Object.entries({ name: 'পরীক্ষা', phone: '01700000000', from: '01700000000', trx: 'TEST123456' })) await p.fill(`#of [name=${k}]`, v);
 await p.fill('#of textarea', 'ঢাকা'); await p.click('#of button[type=submit]'); await p.waitForSelector('#ordmsg .ok');

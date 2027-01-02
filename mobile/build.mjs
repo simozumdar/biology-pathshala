@@ -50,6 +50,14 @@ js = swap(js, 'টাকা মিলিয়ে দেখে ${esc(v.phone)} �
 js = swap(js, '<b>পিডিএফ বই: জীববিজ্ঞানের শব্দমূল ও শব্দার্থ</b><span>পার্ট ১ (নবম-দশম) ৫০ টাকা • পার্ট ২ (একাদশ-দ্বাদশ) ৯৯ টাকা • হার্ড কপিও পাওয়া যায়</span>', '<b>ছাপা বই: জীববিজ্ঞানের শব্দমূল ও শব্দার্থ</b><span>পার্ট ১ (নবম-দশম) • পার্ট ২ (একাদশ-দ্বাদশ) • সম্পূর্ণ সংস্করণ</span>', 'vocab');
 js = swap(js, '<a class="btn alt" href="${P.pdf}" target="_blank" rel="noopener">নমুনা PDF ডাউনলোড</a>', '', 'preview');
 js = swap(js, '<p><b>কোর্স ফি ${c.total} টাকা</b> · অগ্রিম নেই</p>', '', 'reg');
+js = swap(js, `'<p><button class="btn ghost" type="button" id="pr">প্রিন্ট বা PDF হিসেবে সংরক্ষণ</button></p>'`, `''`, 'print'); // অ্যাপে প্রিন্ট চলে না
+/* রাইবোজোমের অধ্যায়ভিত্তিক শিট: শুধু হার্ড কপি */
+const both = "[['pdf', 'PDF'], ['hard', 'হার্ড কপি']]";
+if (js.split(both).length !== 3) throw new Error('শিটের PDF/হার্ড কপির তালিকা ২ বার পাওয়ার কথা');
+js = js.replaceAll(both, "[['hard', 'হার্ড কপি']]");
+js = swap(js, 'প্রতিটি PDF ${bn(b.sheets.pdf)}, হার্ড কপি', 'প্রতিটি হার্ড কপি', 'sheets');
+js = swap(js, '<li><span>শিট PDF</span><b>${bn(b.sheets.pdf)} টাকা</b></li>', '', 'sheets');
+js = swap(js, 'প্রতিটি শিট PDF ${bn(b.sheets.pdf)}, হার্ড কপি', 'প্রতিটি শিট হার্ড কপি', 'sheets');
 const a = js.indexOf('function courseInfo(c) {'), z = js.indexOf('function register(id) {');
 if (a < 0 || z < a) throw new Error('courseInfo পাওয়া যায়নি');
 js = js.slice(0, a) + `function courseInfo(c) {

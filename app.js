@@ -116,8 +116,8 @@ function home() {
     <section class="band"><div class="wrap"><h2>কোন শ্রেণি পড়বেন?</h2><div class="grid">
       ${S.classes.map(c => `<a class="card" href="#${c.id}"><h3>${esc(c.name)}</h3><p>${esc(c.sub)} · অধ্যায় ${bn(chList(c).length)}টি</p></a>`).join('')}
       <a class="card" href="#admission"><h3>ভর্তি প্রস্তুতি ও বিগত প্রশ্ন</h3><p>মেডিকেল ও বিশ্ববিদ্যালয়</p></a>
+      <a class="card" href="#prev-rb"><h3>রাইবোজোম: প্রাণীবিজ্ঞান (নতুন বই)</h3><p>HSC জীববিজ্ঞান ২য় পত্র, পূর্ণ বই বা অধ্যায়ভিত্তিক শিট: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#prev-sj1"><h3>সহজে জীববিজ্ঞান, পার্ট ১ (নতুন বই)</h3><p>HSC উদ্ভিদবিজ্ঞানের ১২টি অধ্যায় সহজ ভাষায়, চিত্রসহ: নমুনা পাতা দেখুন</p></a>
-      <a class="card" href="#prev-sj2"><h3>সহজে জীববিজ্ঞান, পার্ট ২ (নতুন বই)</h3><p>HSC প্রাণীবিজ্ঞানের ১২টি অধ্যায় সহজ ভাষায়, চিত্রসহ: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#prev-mq"><h3>মেডিকেল ভর্তি প্রশ্ন ব্যাংক (নতুন বই)</h3><p>২৭ বছরের MBBS ভর্তি প্রশ্ন, উত্তর ও টীকাসহ: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#atlas"><h3>বায়োলজি অ্যাটলাস (নতুন বই)</h3><p>নবম-দশম শ্রেণির জীববিজ্ঞান রঙিন চিত্রে: নমুনা পাতা দেখুন</p></a>
       <a class="card" href="#vocab"><h3>শব্দভান্ডার</h3><p>${bn(S.vocab.length)}টি জীববৈজ্ঞানিক শব্দ, ইংরেজি ও বাংলায়</p></a>
@@ -321,14 +321,20 @@ function register(id) {
   });
 }
 
+const sheetItems = b => !b.sheets ? [] : b.sheets.list.flatMap(([name], i) => [['pdf', 'PDF'], ['hard', 'হার্ড কপি']].map(([k, kind]) =>
+  ({ id: `${b.id}-s${i + 1}-${k}`, kind, price: b.sheets[k], book: { part: `${b.sheets.name} শিট ${bn(i + 1)}: ${name}`, grade: b.grade } })));
+
+const sheetPicker = b => !b.sheets ? '' : `<details class="sheets" id="sheets-${b.id}"><summary>${esc(b.sheets.name)}: আলাদা অধ্যায়ের শিট (${bn(b.sheets.list.length)}টি), প্রতিটি PDF ${bn(b.sheets.pdf)}, হার্ড কপি ${bn(b.sheets.hard)} টাকা</summary>
+  ${b.sheets.list.map(([name, pages], i) => `<div class="sheet"><span><b>${bn(i + 1)}. ${esc(name)}</b> <small>${bn(pages)} পৃষ্ঠা</small></span>${[['pdf', 'PDF'], ['hard', 'হার্ড কপি']].map(([k, kind]) => `<label class="chk"><input type="checkbox" name="it" value="${b.id}-s${i + 1}-${k}" aria-label="শিট ${bn(i + 1)} ${esc(name)}: ${kind}, ${bn(b.sheets[k])} টাকা"><span>${kind}</span></label>`).join('')}</div>`).join('')}</details>`;
+
 function shop() {
-  const B = S.shop, items = B.books.flatMap(b => b.items.map(it => ({ ...it, book: b })));
+  const B = S.shop, full = B.books.flatMap(b => b.items.map(it => ({ ...it, book: b }))), items = [...full, ...B.books.flatMap(sheetItems)];
   app.innerHTML = `<section class="band chhead"><div class="wrap"><div class="crumb"><a href="#home">হোম</a> / বই কিনুন</div>
-    <h1>বই কিনুন</h1><p>সহজে জীববিজ্ঞান (উদ্ভিদবিজ্ঞান ও প্রাণীবিজ্ঞান), মেডিকেল ভর্তি পরীক্ষার প্রশ্ন ব্যাংক, বায়োলজি অ্যাটলাস (চিত্রে জীববিজ্ঞান) এবং জীববিজ্ঞানের শব্দমূল ও শব্দার্থ (Biological Etymology)। PDF হোয়াটসঅ্যাপে পাঠানো হয়, হার্ড কপি ঠিকানায় পৌঁছে যায়।</p></div></section>
+    <h1>বই কিনুন</h1><p>রাইবোজোম (প্রাণীবিজ্ঞান), সহজে জীববিজ্ঞান (উদ্ভিদবিজ্ঞান), মেডিকেল ভর্তি পরীক্ষার প্রশ্ন ব্যাংক, বায়োলজি অ্যাটলাস (চিত্রে জীববিজ্ঞান) এবং জীববিজ্ঞানের শব্দমূল ও শব্দার্থ (Biological Etymology)। PDF হোয়াটসঅ্যাপে পাঠানো হয়, হার্ড কপি ঠিকানায় পৌঁছে যায়।</p></div></section>
     <section class="band"><div class="wrap">
     <div class="books">${B.books.map(b => `<div class="book"><img src="${b.cover}" alt="${esc(b.part)} বইয়ের প্রচ্ছদ" loading="lazy" width="300" height="425">
       <div><h2>${esc(b.part)} <small>${esc(b.grade)}</small></h2><p class="muted">${esc(b.info)}</p>
-      <ul class="prices">${b.items.map(it => `<li><span>${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></li>`).join('')}</ul>${b.preview ? `<a class="btn alt prev" href="${b.preview}">নমুনা পাতা দেখুন</a>` : ''}</div></div>`).join('')}</div>
+      <ul class="prices">${b.items.map(it => `<li><span>${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></li>`).join('')}${b.sheets ? `<li><span>শিট PDF</span><b>${bn(b.sheets.pdf)} টাকা</b></li><li><span>শিট হার্ড কপি</span><b>${bn(b.sheets.hard)} টাকা</b></li>` : ''}</ul>${b.preview ? `<a class="btn alt prev" href="${b.preview}">নমুনা পাতা দেখুন</a>` : ''}${b.sheets ? `<button type="button" class="btn ghost prev" data-sheets="${b.id}">শিট বেছে নিন</button>` : ''}</div></div>`).join('')}</div>
     <h2>কীভাবে কিনবেন</h2>
     <ol class="steps">
       <li>নিচের ফর্মে কোন বই চান তা বেছে নিন। মোট টাকা নিজে থেকেই দেখাবে।</li>
@@ -338,7 +344,7 @@ function shop() {
     </ol>
     <h2 id="order">অর্ডার ফর্ম</h2>
     <form class="regform orderbox" id="of">
-      <fieldset class="pick"><legend>বই বেছে নিন</legend>${items.map(it => `<label class="chk"><input type="checkbox" name="it" value="${it.id}"><span>${esc(it.book.part)} (${esc(it.book.grade.replace('র জন্য', ''))}): ${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></label>`).join('')}</fieldset>
+      <fieldset class="pick"><legend>বই বেছে নিন</legend>${full.map(it => `<label class="chk"><input type="checkbox" name="it" value="${it.id}"><span>${esc(it.book.part)} (${esc(it.book.grade.replace('র জন্য', ''))}): ${esc(it.kind)}</span><b>${bn(it.price)} টাকা</b></label>`).join('')}${B.books.map(sheetPicker).join('')}</fieldset>
       <p class="total">মোট: <b id="tot">০ টাকা</b></p>
       <label>নাম<input name="name" required autocomplete="name"></label>
       <label>হোয়াটসঅ্যাপ নাম্বার (এই নাম্বারে বই পাঠানো হবে)<input name="phone" type="tel" inputmode="tel" required pattern="[0-9+\\- ]{10,16}" title="যেমন: 01XXXXXXXXX"></label>
@@ -357,6 +363,10 @@ function shop() {
     adl.hidden = adn.hidden = !hard; f.address.required = hard;
   };
   f.addEventListener('change', upd);
+  app.querySelectorAll('[data-sheets]').forEach(b => b.addEventListener('click', () => {
+    const d = document.getElementById('sheets-' + b.dataset.sheets);
+    d.open = true; d.scrollIntoView(); d.querySelector('summary').focus({ preventScroll: true });
+  }));
   document.getElementById('cpy').addEventListener('click', e => {
     (navigator.clipboard ? navigator.clipboard.writeText(B.bkash) : Promise.reject()).then(() => { e.target.textContent = 'কপি হয়েছে'; }, () => { e.target.textContent = B.bkash; });
   });
@@ -394,7 +404,7 @@ function preview(id) {
     <h1>${esc(P.title)}: নমুনা পাতা</h1><p>${esc(P.intro)} নিচে বই থেকে বাছাই করা কয়েকটি পাতা; ছবিতে চাপ দিলে বড় করে দেখা যাবে।</p>
     <div class="btns"><a class="btn" href="#book">পূর্ণ বই কিনুন</a><a class="btn alt" href="${P.pdf}" target="_blank" rel="noopener">নমুনা PDF ডাউনলোড</a></div></div></section>
     <section class="band"><div class="wrap"><div class="gal">${P.captions.map((c, i) => `<a href="${pg(i + 1)}" target="_blank" rel="noopener"><img src="${pg(i + 1)}" alt="নমুনা পাতা: ${esc(c)}" loading="lazy" width="900" height="1273"><span>${esc(c)}</span></a>`).join('')}</div>
-    <div class="pdfbox" style="margin-top:22px"><div><b>পূর্ণ বই: ${b.items.map(it => `${esc(it.kind)} ${bn(it.price)} টাকা`).join(' • ')}</b><span>বিকাশে Send Money করে অর্ডার ফর্ম পূরণ করুন</span></div><a class="btn" href="#book">বই কিনুন</a></div>
+    <div class="pdfbox" style="margin-top:22px"><div><b>পূর্ণ বই: ${b.items.map(it => `${esc(it.kind)} ${bn(it.price)} টাকা`).join(' • ')}${b.sheets ? ` • প্রতিটি শিট PDF ${bn(b.sheets.pdf)}, হার্ড কপি ${bn(b.sheets.hard)} টাকা` : ''}</b><span>বিকাশে Send Money করে অর্ডার ফর্ম পূরণ করুন</span></div><a class="btn" href="#book">বই কিনুন</a></div>
     <h2 style="margin-top:28px">অন্য বইয়ের নমুনা</h2><div class="grid">${others.map(([k, o]) => `<a class="card" href="${k === 'atlas' ? '#atlas' : '#prev-' + k}"><h3>${esc(o.title)}</h3><p>নমুনা পাতা দেখুন</p></a>`).join('')}</div></div></section>`;
 }
 
@@ -411,6 +421,7 @@ function route() {
   else if (h === 'about') about();
   else if (h === 'book') shop();
   else if (h === 'atlas') preview('atlas');
+  else if (h === 'prev-sj2') location.replace('#prev-rb'); // পুরনো পার্ট ২-এর জায়গায় রাইবোজোম
   else if (h.startsWith('prev-')) preview(h.slice(5));
   else if (h === 'reg' || h.startsWith('reg-')) register(h.slice(4));
   else notFound();
